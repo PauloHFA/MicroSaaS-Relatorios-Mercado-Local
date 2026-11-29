@@ -260,6 +260,30 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .report-card:hover { transform: translateY(-3px); border-color: #9bbcb3; box-shadow: 0 16px 34px rgba(20,55,45,.09); }
 .card-top { display: flex; justify-content: space-between; align-items: center; color: #718079; margin-bottom: 14px; gap: 8px; }
 .sample-badge { background: #edf3ef; color: #557269; border-radius: 20px; padding: 4px 8px; font-size: 9px; font-weight: 800; letter-spacing: .09em; }
+.official-badge {
+  background: #e6f4ef;
+  color: #0f6856;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.suppressed-badge {
+  background: #f1f2f0;
+  color: #5c6964;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
 
 .compare-toggle {
   border: 1px solid #d5deda;
@@ -575,6 +599,20 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   margin-bottom: 20px;
 }
 .sample-notice svg { flex: 0 0 auto; color: #b97d10; }
+.provenance-bar {
+  background: #edf6f2;
+  border: 1px solid #d2e7de;
+  color: #174c3f;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  margin-bottom: 20px;
+}
+.provenance-bar svg { flex: 0 0 auto; color: #138a72; }
+.cnae-subtitle { display: block; margin-top: 6px; color: #7e8d87; font-size: 12px; }
 
 .report-hero { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; gap: 20px; }
 .report-hero .eyebrow { color: var(--brand-accent); }

@@ -3,14 +3,27 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
+  Database,
   GitCompareArrows,
   LineChart,
+  Lock,
   MapPin,
   Search,
   X,
 } from "lucide-react";
-import { findReportBySlug, reports, slugify, type ReportFacts } from "./data/reports";
-import { formatDecimal, formatNumber, formatSigned } from "./data/reportEngine";
+import {
+  findReportBySlug,
+  pipelineMeta,
+  reports,
+  slugify,
+  type ReportFacts,
+} from "./data/reports";
+import {
+  formatDecimal,
+  formatNumber,
+  formatSigned,
+  MIN_STATISTICAL_CELL,
+} from "./data/reportEngine";
 import { buildComparePath, buildReportPath, useRoute } from "./lib/router";
 import type { LeadPlan } from "./lib/leads";
 import { RequestModal } from "./components/RequestModal";
@@ -19,8 +32,8 @@ import { AccountantsSection, HowItWorksSection } from "./components/CatalogSecti
 const ReportPage = lazy(() => import("./components/ReportPage"));
 const ComparePage = lazy(() => import("./components/ComparePage"));
 
-type SortOption = "default" | "establishments" | "perThousand" | "balance12m" | "averageSalary";
-type TrendFilter = "all" | "positive" | "negative";
+type SortOption = "default" | "establishments" | "perThousand" | "balanceYoY" | "averageSalary";
+type TrendFilter = "all" | "positive" | "negative" | "suppressed";
 
 type ModalContext = {
   city?: string;
@@ -66,14 +79,17 @@ function App() {
     const normalizedQuery = slugify(query);
 
     const list = reports.filter((report) => {
-      const searchable = slugify(`${report.city} ${report.sector} ${report.cnae}`);
+      const searchable = slugify(
+        `${report.city} ${report.sector} ${report.cnae} ${report.cnaeOfficialName}`,
+      );
       const matchesQuery = !normalizedQuery || searchable.includes(normalizedQuery);
       const matchesCity = city === "Todas as cidades" || report.city === city;
       const matchesSector = sector === "Todos os setores" || report.sector === sector;
       const matchesTrend =
         trendFilter === "all" ||
-        (trendFilter === "positive" && report.balance12m > 0) ||
-        (trendFilter === "negative" && report.balance12m < 0);
+        (trendFilter === "positive" && !report.suppressed && (report.balanceYoY ?? 0) > 0) ||
+        (trendFilter === "negative" && !report.suppressed && (report.balanceYoY ?? 0) < 0) ||
+        (trendFilter === "suppressed" && report.suppressed);
 
       return matchesQuery && matchesCity && matchesSector && matchesTrend;
     });
@@ -81,11 +97,9 @@ function App() {
     if (sortBy === "default") return list;
 
     return [...list].sort((a, b) => {
-      if (sortBy === "establishments") return b.establishments - a.establishments;
-      if (sortBy === "perThousand") return b.perThousand - a.perThousand;
-      if (sortBy === "balance12m") return b.balance12m - a.balance12m;
-      if (sortBy === "averageSalary") return b.averageSalary - a.averageSalary;
-      return 0;
+      const valA = a[sortBy] ?? Number.NEGATIVE_INFINITY;
+      const valB = b[sortBy] ?? Number.NEGATIVE_INFINITY;
+      return valB - valA;
     });
   }, [query, city, sector, trendFilter, sortBy]);
 
@@ -95,7 +109,10 @@ function App() {
 
   function openCompareWith(report: ReportFacts) {
     const peer = reports.find(
-      (item) => item.id !== report.id && item.sector === report.sector,
+      (item) =>
+        item.id !== report.id &&
+        item.sector === report.sector &&
+        !item.suppressed,
     );
     const nextIds = peer ? [report.id, peer.id] : [report.id];
     setCompareIds(nextIds);
@@ -145,10 +162,10 @@ function App() {
       <main className="not-found-page">
         <div className="empty-state">
           <Search size={28} />
-          <h3>Relatório ainda não disponível no piloto</h3>
+          <h3>Relatório ainda não disponível no catálogo piloto</h3>
           <p>
-            Esta combinação de município e setor não faz parte das 30 amostras iniciais, mas você
-            pode solicitá-la sob demanda.
+            Esta combinação de município e setor não faz parte dos {pipelineMeta.totalReports}{" "}
+            relatórios atuais, mas você pode solicitá-la sob demanda.
           </p>
           <div className="not-found-actions">
             <button className="button button-outline" onClick={() => navigate("/")}>
@@ -206,16 +223,15 @@ function App() {
 
         <section className="hero">
           <div className="hero-copy">
-            <span className="eyebrow">INTELIGÊNCIA ECONÔMICA LOCAL · VERIFICAÇÃO AUTOMÁTICA</span>
+            <span className="eyebrow">DADOS OFICIAIS IBGE SIDRA · PIPELINE DUCKDB + PARQUET</span>
             <h1>Decida onde abrir, investir ou atender.</h1>
             <p>
-              Relatórios prontos por município e setor com indicadores determinísticos, gráficos
-              de tendência e narrativa auditada número a número — feitos para contadores, franquias
-              e imobiliárias.
+              Relatórios prontos por município e classe CNAE 2.0 com indicadores calculados em SQL
+              determinístico, sigilo estatístico automático e narrativa auditada número a número.
             </p>
             <div className="hero-cta-row">
               <button className="button button-accent" onClick={() => scrollToSection("catalog")}>
-                Explorar 30 amostras
+                Explorar {pipelineMeta.totalReports} relatórios oficiais
               </button>
               <button
                 className="button button-ghost-light"
@@ -227,12 +243,12 @@ function App() {
           </div>
           <div className="hero-stats">
             <div>
-              <strong>5.570</strong>
-              <span>municípios mapeáveis</span>
+              <strong>{pipelineMeta.totalReports}</strong>
+              <span>relatórios oficiais PB</span>
             </div>
             <div>
-              <strong>30</strong>
-              <span>relatórios piloto</span>
+              <strong>{pipelineMeta.municipalitiesCount}</strong>
+              <span>municípios (IBGE)</span>
             </div>
             <div>
               <strong>100%</strong>
@@ -244,7 +260,7 @@ function App() {
         <section className="catalog" id="catalog">
           <div className="catalog-heading">
             <div>
-              <span className="section-kicker">CATÁLOGO PILOTO · PARAÍBA</span>
+              <span className="section-kicker">CATÁLOGO OFICIAL · PARAÍBA (IBGE CEMPRE 2022–2024)</span>
               <h2>Explore os relatórios disponíveis</h2>
             </div>
             <span className="result-count">{filtered.length} relatórios encontrados</span>
@@ -256,7 +272,7 @@ function App() {
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Buscar cidade, setor ou CNAE"
+                placeholder="Buscar cidade, setor ou código CNAE"
               />
             </label>
             <label className="select-field">
@@ -299,19 +315,25 @@ function App() {
                 className={`filter-pill ${trendFilter === "all" ? "active" : ""}`}
                 onClick={() => setTrendFilter("all")}
               >
-                Todas as tendências
+                Todos ({reports.length})
               </button>
               <button
                 className={`filter-pill ${trendFilter === "positive" ? "active" : ""}`}
                 onClick={() => setTrendFilter("positive")}
               >
-                Em expansão (saldo &gt; 0)
+                Em expansão
               </button>
               <button
                 className={`filter-pill ${trendFilter === "negative" ? "active" : ""}`}
                 onClick={() => setTrendFilter("negative")}
               >
-                Em retração (saldo &lt; 0)
+                Em retração
+              </button>
+              <button
+                className={`filter-pill ${trendFilter === "suppressed" ? "active" : ""}`}
+                onClick={() => setTrendFilter("suppressed")}
+              >
+                Sigilo (&lt; {MIN_STATISTICAL_CELL})
               </button>
             </div>
 
@@ -323,9 +345,9 @@ function App() {
                 aria-label="Ordenar relatórios"
               >
                 <option value="default">Padrão</option>
-                <option value="establishments">Mais estabelecimentos</option>
+                <option value="establishments">Mais unidades locais</option>
                 <option value="perThousand">Maior densidade (/mil hab.)</option>
-                <option value="balance12m">Maior saldo 12 meses</option>
+                <option value="balanceYoY">Maior variação anual</option>
                 <option value="averageSalary">Maior salário médio</option>
               </select>
             </label>
@@ -338,7 +360,15 @@ function App() {
                 return (
                   <article className="report-card" key={report.id}>
                     <div className="card-top">
-                      <span className="sample-badge">AMOSTRA SINTÉTICA</span>
+                      {report.suppressed ? (
+                        <span className="suppressed-badge">
+                          <Lock size={11} /> SIGILO &lt; {MIN_STATISTICAL_CELL}
+                        </span>
+                      ) : (
+                        <span className="official-badge">
+                          <Database size={11} /> IBGE OFICIAL
+                        </span>
+                      )}
                       <button
                         type="button"
                         className={`compare-toggle ${isSelectedForCompare ? "selected" : ""}`}
@@ -361,16 +391,35 @@ function App() {
                         <ArrowRight size={18} />
                       </div>
                       <p>
-                        {report.cnae} · {formatDecimal(report.perThousand)} / mil hab.
+                        {report.cnae}
+                        {!report.suppressed && report.perThousand !== null
+                          ? ` · ${formatDecimal(report.perThousand)} / mil hab.`
+                          : " · Protegido por sigilo estatístico"}
                       </p>
                       <div className="card-metrics">
                         <div>
-                          <strong>{formatNumber(report.establishments)}</strong>
-                          <span>estabelecimentos</span>
+                          <strong>
+                            {report.suppressed || report.establishments === null
+                              ? `< ${MIN_STATISTICAL_CELL}`
+                              : formatNumber(report.establishments)}
+                          </strong>
+                          <span>unidades locais ({report.latestYear})</span>
                         </div>
-                        <div className={report.balance12m >= 0 ? "positive" : "negative"}>
-                          <strong>{formatSigned(report.balance12m)}</strong>
-                          <span>saldo CNPJ em 12m</span>
+                        <div
+                          className={
+                            report.suppressed || report.balanceYoY === null
+                              ? ""
+                              : report.balanceYoY >= 0
+                                ? "positive"
+                                : "negative"
+                          }
+                        >
+                          <strong>
+                            {report.suppressed || report.balanceYoY === null
+                              ? "Suprimido"
+                              : formatSigned(report.balanceYoY)}
+                          </strong>
+                          <span>variação vs {report.previousYear}</span>
                         </div>
                       </div>
                     </button>
@@ -407,8 +456,9 @@ function App() {
             <div>
               <strong>Mercado Local</strong>
               <p>
-                Protótipo MVP com dados sintéticos de demonstração. Relatórios de caráter informativo;
-                não constituem consultoria de investimento.
+                Pipeline determinístico ({pipelineMeta.engine}) com dados públicos oficiais do IBGE
+                (SIDRA: CEMPRE 9528, População 6579/4714 e PIB 5938). Relatórios de caráter
+                informativo; não constituem consultoria de investimento.
               </p>
             </div>
             <button className="button button-accent" onClick={() => openModal()}>

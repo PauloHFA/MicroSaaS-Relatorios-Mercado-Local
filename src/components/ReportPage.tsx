@@ -3,8 +3,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
-  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -17,6 +15,7 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  Database,
   Download,
   GitCompareArrows,
   LineChart,
@@ -33,6 +32,7 @@ import {
   buildNarrative,
   formatCurrency,
   formatDecimal,
+  formatGdp,
   formatNumber,
   formatSigned,
   MIN_STATISTICAL_CELL,
@@ -142,8 +142,14 @@ export default function ReportPage({
     "--brand-accent": whiteLabel.enabled ? whiteLabel.accentColor : "#138a72",
   } as CSSProperties;
 
-  const densityDiff = Number((report.perThousand - report.stateAvgPerThousand).toFixed(2));
-  const salaryDiff = report.averageSalary - report.stateAvgSalary;
+  const densityDiff =
+    report.perThousand !== null
+      ? Number((report.perThousand - report.stateAvgPerThousand).toFixed(2))
+      : null;
+  const salaryDiff =
+    report.averageSalary !== null && report.averageSalary > 0
+      ? report.averageSalary - report.stateAvgSalary
+      : null;
 
   return (
     <main className="report-page" style={brandStyle}>
@@ -294,11 +300,20 @@ export default function ReportPage({
           </div>
         )}
 
-        {report.sample && (
+        {report.sample ? (
           <div className="sample-notice">
             <AlertTriangle size={16} />
             <span>
-              <strong>Amostra sintética de demonstração:</strong> números simulados para validar o formato e o motor de auditoria. Não utilize para decisões comerciais reais.
+              <strong>Amostra sintética de demonstração:</strong> números simulados para validar o formato e o motor de auditoria.
+            </span>
+          </div>
+        ) : (
+          <div className="provenance-bar">
+            <Database size={15} />
+            <span>
+              <strong>Dados oficiais IBGE SIDRA</strong> (Cód. IBGE {report.ibgeCode}) · PIB Municipal{" "}
+              {report.gdpYear}: <strong>{formatGdp(report.municipalGdpThousands)}</strong> ·
+              Processado via DuckDB SQL determinístico
             </span>
           </div>
         )}
@@ -310,9 +325,10 @@ export default function ReportPage({
               {report.sector} em {report.city}
             </h1>
             <p>
-              <MapPin size={16} /> {report.city}, {report.stateName} · População:{" "}
-              {formatNumber(report.population)} hab. · Atualizado em {report.updatedAt}
+              <MapPin size={16} /> {report.city}, {report.stateName} · População ({report.populationYear}):{" "}
+              {formatNumber(report.population)} hab. · Gerado em {report.updatedAt}
             </p>
+            <small className="cnae-subtitle">{report.cnaeOfficialName}</small>
           </div>
 
           <button
@@ -373,45 +389,73 @@ export default function ReportPage({
 
         <section className="metric-grid">
           <div className="metric-card">
-            <span>Estabelecimentos ativos</span>
+            <span>Unidades locais ({report.latestYear})</span>
             <strong>
-              {narrative.suppressed ? `< ${MIN_STATISTICAL_CELL}` : formatNumber(report.establishments)}
+              {narrative.suppressed || report.establishments === null
+                ? `< ${MIN_STATISTICAL_CELL}`
+                : formatNumber(report.establishments)}
             </strong>
-            <small className={report.balance12m >= 0 ? "positive" : "negative"}>
-              {narrative.suppressed
+            <small
+              className={
+                narrative.suppressed || report.balanceYoY === null
+                  ? ""
+                  : report.balanceYoY >= 0
+                    ? "positive"
+                    : "negative"
+              }
+            >
+              {narrative.suppressed || report.balanceYoY === null
                 ? "suprimido por sigilo estatístico"
-                : `${formatSigned(report.balance12m)} CNPJs em 12 meses`}
+                : `${formatSigned(report.balanceYoY)} vs ${report.previousYear}`}
             </small>
           </div>
           <div className="metric-card">
             <span>Por mil habitantes</span>
             <strong>
-              {narrative.suppressed ? "Suprimido" : formatDecimal(report.perThousand)}
+              {narrative.suppressed || report.perThousand === null
+                ? "Suprimido"
+                : formatDecimal(report.perThousand)}
             </strong>
             <small>
               média PB: {formatDecimal(report.stateAvgPerThousand)}{" "}
-              {!narrative.suppressed && `(${densityDiff >= 0 ? "+" : ""}${formatDecimal(densityDiff)})`}
+              {!narrative.suppressed &&
+                densityDiff !== null &&
+                `(${densityDiff >= 0 ? "+" : ""}${formatDecimal(densityDiff)})`}
             </small>
           </div>
           <div className="metric-card">
-            <span>Empregos formais (RAIS)</span>
+            <span>Empregos assalariados</span>
             <strong>
-              {narrative.suppressed ? "Suprimido" : formatNumber(report.formalJobs)}
+              {narrative.suppressed || report.formalJobs === null
+                ? "Suprimido"
+                : formatNumber(report.formalJobs)}
             </strong>
-            <small className={report.cagedBalance12m >= 0 ? "positive" : "negative"}>
-              {narrative.suppressed
+            <small
+              className={
+                narrative.suppressed || report.jobsBalanceYoY === null
+                  ? ""
+                  : report.jobsBalanceYoY >= 0
+                    ? "positive"
+                    : "negative"
+              }
+            >
+              {narrative.suppressed || report.jobsBalanceYoY === null
                 ? "proteção de célula pequena"
-                : `CAGED 12m: ${formatSigned(report.cagedBalance12m)} vagas`}
+                : `${formatSigned(report.jobsBalanceYoY)} vagas vs ${report.previousYear}`}
             </small>
           </div>
           <div className="metric-card">
-            <span>Salário médio formal</span>
+            <span>Salário médio estimado</span>
             <strong>
-              {narrative.suppressed ? "Suprimido" : formatCurrency(report.averageSalary)}
+              {narrative.suppressed || report.averageSalary === null
+                ? "Suprimido"
+                : report.averageSalary > 0
+                  ? formatCurrency(report.averageSalary)
+                  : "N/D"}
             </strong>
             <small>
               média PB: {formatCurrency(report.stateAvgSalary)}{" "}
-              {!narrative.suppressed && `(${formatSigned(salaryDiff)})`}
+              {!narrative.suppressed && salaryDiff !== null && `(${formatSigned(salaryDiff)})`}
             </small>
           </div>
         </section>
@@ -448,7 +492,10 @@ export default function ReportPage({
             <div className="insight">
               <ShieldCheck size={18} />
               <span>
-                <strong>Como interpretar com cautela:</strong> CNPJ ativo não significa necessariamente empresa em operação regular, e o Novo CAGED cobre apenas emprego formal CLT (informalidade e MEI sem empregados ficam de fora). Use estes indicadores como sinal preliminar e valide em campo.
+                <strong>Como interpretar com cautela:</strong> o CEMPRE/IBGE cobre organizações formais
+                registradas no CNPJ, excluindo a economia informal e MEIs sem vínculos assalariados
+                retratados na folha. CNPJ ativo não equivale necessariamente a estabelecimento em
+                plena operação; use estes números como diagnóstico inicial.
               </span>
             </div>
           </section>
@@ -480,9 +527,9 @@ export default function ReportPage({
             <div>
               <h3>Gráficos suprimidos por sigilo estatístico</h3>
               <p>
-                Como este recorte reúne menos de {MIN_STATISTICAL_CELL} estabelecimentos ativos,
-                as séries mensais de emprego (CAGED) e a movimentação de CNPJs são ocultadas para
-                impedir a identificação indireta de empresas individuais.
+                Como este recorte reúne menos de {MIN_STATISTICAL_CELL} unidades locais ativas no
+                CEMPRE {report.latestYear}, as séries anuais de unidades e empregos foram omitidas
+                diretamente na consulta SQL do DuckDB para impedir identificação indireta.
               </p>
             </div>
           </section>
@@ -491,29 +538,25 @@ export default function ReportPage({
             <div className="chart-card">
               <div className="chart-header">
                 <div>
-                  <span>EMPREGO FORMAL (NOVO CAGED)</span>
-                  <h3>Saldo mensal de vagas em 12 meses</h3>
+                  <span>MERCADO FORMAL (IBGE CEMPRE)</span>
+                  <h3>Evolução de empregos assalariados (2022–{report.latestYear})</h3>
                 </div>
-                <span className={report.cagedBalance12m >= 0 ? "trend-badge positive" : "trend-badge negative"}>
-                  {formatSigned(report.cagedBalance12m)} vagas em 12m
-                </span>
+                {report.jobsBalanceYoY !== null && (
+                  <span className={report.jobsBalanceYoY >= 0 ? "trend-badge positive" : "trend-badge negative"}>
+                    {formatSigned(report.jobsBalanceYoY)} vs {report.previousYear}
+                  </span>
+                )}
               </div>
               <div className="chart">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={report.cagedTrend}>
+                  <BarChart data={report.annualSeries}>
                     <CartesianGrid stroke="#e6ebe8" strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="mes" axisLine={false} tickLine={false} fontSize={11} />
+                    <XAxis dataKey="ano" axisLine={false} tickLine={false} fontSize={12} />
                     <YAxis axisLine={false} tickLine={false} fontSize={11} />
-                    <ReferenceLine y={0} stroke="#9fb0a9" />
-                    <Tooltip formatter={(value) => [`${formatSigned(Number(value))} vagas`, "Saldo CAGED"]} />
-                    <Bar dataKey="saldo" radius={[4, 4, 0, 0]}>
-                      {report.cagedTrend.map((point) => (
-                        <Cell
-                          key={point.mes}
-                          fill={point.saldo >= 0 ? "#138a72" : "#b46d50"}
-                        />
-                      ))}
-                    </Bar>
+                    <Tooltip
+                      formatter={(value) => [formatNumber(Number(value)), "Assalariados"]}
+                    />
+                    <Bar dataKey="empregos" name="Assalariados" fill="#138a72" radius={[5, 5, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -522,30 +565,25 @@ export default function ReportPage({
             <div className="chart-card">
               <div className="chart-header">
                 <div>
-                  <span>MOVIMENTAÇÃO EMPRESARIAL (CNPJ)</span>
-                  <h3>Aberturas e baixas em 12 meses</h3>
+                  <span>PRESENÇA EMPRESARIAL (IBGE CEMPRE)</span>
+                  <h3>Unidades locais ativas (2022–{report.latestYear})</h3>
                 </div>
-                <span className={report.balance12m >= 0 ? "trend-badge positive" : "trend-badge negative"}>
-                  {formatSigned(report.balance12m)} CNPJs
-                </span>
+                {report.balanceYoY !== null && (
+                  <span className={report.balanceYoY >= 0 ? "trend-badge positive" : "trend-badge negative"}>
+                    {formatSigned(report.balanceYoY)} vs {report.previousYear}
+                  </span>
+                )}
               </div>
               <div className="chart">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={[
-                      {
-                        name: "Últimos 12 meses",
-                        aberturas: report.openings12m,
-                        baixas: report.closings12m,
-                      },
-                    ]}
-                  >
+                  <BarChart data={report.annualSeries}>
                     <CartesianGrid stroke="#e6ebe8" strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} />
-                    <YAxis axisLine={false} tickLine={false} />
-                    <Tooltip />
-                    <Bar dataKey="aberturas" name="Aberturas" fill="#138a72" radius={[5, 5, 0, 0]} />
-                    <Bar dataKey="baixas" name="Baixas" fill="#d69a62" radius={[5, 5, 0, 0]} />
+                    <XAxis dataKey="ano" axisLine={false} tickLine={false} fontSize={12} />
+                    <YAxis axisLine={false} tickLine={false} fontSize={11} />
+                    <Tooltip
+                      formatter={(value) => [formatNumber(Number(value)), "Unidades locais"]}
+                    />
+                    <Bar dataKey="unidades" name="Unidades locais" fill="#d69a62" radius={[5, 5, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -554,7 +592,7 @@ export default function ReportPage({
         )}
 
         <section className="methodology">
-          <h3>Metodologia, fontes e datas de referência</h3>
+          <h3>Metodologia, fontes oficiais e datas de referência</h3>
           <div className="source-cards">
             {report.sources.map((source) => (
               <div className="source-item" key={source.name}>
@@ -572,10 +610,16 @@ export default function ReportPage({
             <Lock size={16} />
             <div>
               <p>
-                <strong>Privacidade e sigilo estatístico:</strong> trabalhamos exclusivamente com dados agregados por município e CNAE, sem publicação de nomes de sócios (LGPD). Células com menos de {MIN_STATISTICAL_CELL} estabelecimentos têm contagens exatas suprimidas.
+                <strong>Privacidade e sigilo estatístico:</strong> o pipeline DuckDB processa
+                exclusivamente agregados oficiais por município e classe CNAE, sem nomes de sócios
+                (LGPD). Células com menos de {MIN_STATISTICAL_CELL} unidades locais são suprimidas
+                na própria camada SQL antes da exportação.
               </p>
               <p>
-                <strong>Limitações e aviso de responsabilidade:</strong> a RAIS anual possui defasagem natural e o Novo CAGED cobre apenas vínculos formais CLT — informalidade e MEI sem empregados não são refletidos integralmente. Este relatório tem caráter estritamente informativo e não constitui consultoria jurídica, contábil ou recomendação de investimento.
+                <strong>Limitações e aviso de responsabilidade:</strong> as séries anuais do CEMPRE
+                e do PIB municipal possuem defasagem oficial de divulgação e não refletem a economia
+                informal ou MEIs sem assalariados. Este relatório tem caráter estritamente
+                informativo e não constitui consultoria jurídica, contábil ou recomendação de investimento.
               </p>
             </div>
           </div>

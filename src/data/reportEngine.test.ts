@@ -1,44 +1,58 @@
 import { describe, expect, it } from "vitest";
-import { reports, slugify, type ReportFacts } from "./reports";
+import { pipelineMeta, reports, slugify } from "./reports";
 import { buildNarrative, MIN_STATISTICAL_CELL, verifyNarrative } from "./reportEngine";
 
-describe("Dataset piloto (reports.ts)", () => {
-  it("gera exatamente 30 relatórios com slugs normalizados sem acentos", () => {
-    expect(reports).toHaveLength(30);
+describe("Dataset oficial gerado via DuckDB (facts.generated.json)", () => {
+  it("contém 50 relatórios oficiais (5 municípios da PB × 10 classes CNAE 2.0) com slugs ASCII", () => {
+    expect(pipelineMeta.mode).toBe("official-ibge-sidra");
+    expect(reports).toHaveLength(50);
     for (const report of reports) {
+      expect(report.sample).toBe(false);
       expect(report.id).toMatch(/^[a-z0-9-]+$/);
       expect(report.citySlug).toMatch(/^[a-z0-9-]+$/);
       expect(report.sectorSlug).toMatch(/^[a-z0-9-]+$/);
-    }
-    expect(slugify("João Pessoa — Farmácias & Salões")).toBe("joao-pessoa-farmacias-saloes");
-  });
-
-  it("respeita invariantes matemáticos de densidade, saldo CNPJ e série CAGED de 12 meses", () => {
-    for (const report of reports) {
-      expect(report.balance12m).toBe(report.openings12m - report.closings12m);
-      expect(report.perThousand).toBe(
-        Number(((report.establishments / report.population) * 1000).toFixed(2)),
-      );
-      expect(report.cagedTrend).toHaveLength(12);
-      const cagedSum = report.cagedTrend.reduce((acc, item) => acc + item.saldo, 0);
-      expect(report.cagedBalance12m).toBe(cagedSum);
       expect(report.sources.length).toBeGreaterThanOrEqual(3);
-      for (const source of report.sources) {
-        expect(source.referenceDate.length).toBeGreaterThan(0);
-      }
+    }
+    expect(slugify("João Pessoa — Farmácias & Óticas")).toBe("joao-pessoa-farmacias-oticas");
+  });
+
+  it("respeita invariantes matemáticos nos relatórios não suprimidos e mascara células < 5", () => {
+    const active = reports.filter((r) => !r.suppressed);
+    const suppressed = reports.filter((r) => r.suppressed);
+
+    expect(active.length).toBeGreaterThan(20);
+    expect(suppressed.length).toBeGreaterThan(0);
+
+    for (const report of active) {
+      expect(report.establishments).not.toBeNull();
+      expect(report.establishments!).toBeGreaterThanOrEqual(MIN_STATISTICAL_CELL);
+      expect(report.balanceYoY).toBe(
+        report.establishments! - report.previousEstablishments!,
+      );
+      expect(report.perThousand).toBe(
+        Number(((report.establishments! / report.population) * 1000).toFixed(2)),
+      );
+      expect(report.annualSeries).toHaveLength(3);
+    }
+
+    for (const report of suppressed) {
+      expect(report.establishments).toBeNull();
+      expect(report.perThousand).toBeNull();
+      expect(report.formalJobs).toBeNull();
+      expect(report.averageSalary).toBeNull();
+      expect(report.annualSeries).toEqual([]);
     }
   });
 
-  it("contém cenários reais tanto de expansão quanto de retração", () => {
-    expect(reports.some((r) => r.balance12m > 0)).toBe(true);
-    expect(reports.some((r) => r.balance12m < 0)).toBe(true);
-    expect(reports.some((r) => r.cagedBalance12m > 0)).toBe(true);
-    expect(reports.some((r) => r.cagedBalance12m < 0)).toBe(true);
+  it("contém cenários reais oficiais de expansão, retração e sigilo estatístico", () => {
+    expect(reports.some((r) => !r.suppressed && (r.balanceYoY ?? 0) > 0)).toBe(true);
+    expect(reports.some((r) => !r.suppressed && (r.balanceYoY ?? 0) < 0)).toBe(true);
+    expect(reports.some((r) => r.suppressed)).toBe(true);
   });
 });
 
 describe("Motor de narrativa e verificador automático (reportEngine.ts)", () => {
-  it("aprova todos os 30 relatórios piloto sem nenhum número divergente", () => {
+  it("aprova todos os 50 relatórios oficiais sem nenhum número divergente", () => {
     for (const report of reports) {
       const result = buildNarrative(report);
       expect(result.status).toBe("approved");
@@ -49,7 +63,7 @@ describe("Motor de narrativa e verificador automático (reportEngine.ts)", () =>
   });
 
   it("bloqueia a publicação quando a narrativa contém um número inventado", () => {
-    const sample = reports[0];
+    const sample = reports.find((r) => !r.suppressed)!;
     const fabricatedText = `Em ${sample.city}, o setor cresceu 999 unidades com 7777 empresas ativas.`;
     const check = verifyNarrative(fabricatedText, sample, false);
 
@@ -59,45 +73,34 @@ describe("Motor de narrativa e verificador automático (reportEngine.ts)", () =>
   });
 
   it("bloqueia a publicação quando há contradição direcional em saldo negativo", () => {
-    const negativeReport = reports.find((r) => r.balance12m < 0)!;
-    const contradictoryText = `Em ${negativeReport.city}, foram ${negativeReport.openings12m} aberturas e ${negativeReport.closings12m} baixas, com saldo líquido positivo.`;
+    const negativeReport = reports.find((r) => !r.suppressed && (r.balanceYoY ?? 0) < 0)!;
+    const contradictoryText = `Em ${negativeReport.city}, o setor apresentou saldo líquido positivo de ${Math.abs(negativeReport.balanceYoY!)} unidades.`;
     const check = verifyNarrative(contradictoryText, negativeReport, false);
 
     expect(check.status).toBe("blocked");
-    expect(check.semanticChecks.some((c) => !c.passed && c.rule.includes("CNPJ"))).toBe(true);
+    expect(check.semanticChecks.some((c) => !c.passed && c.rule.includes("Unidades locais"))).toBe(true);
   });
 
   it("bloqueia a publicação quando afirma 'mercado saturado' sem ressalvas", () => {
-    const sample = reports[0];
-    const overclaimText = `Em ${sample.city}, há ${sample.establishments} estabelecimentos, indicando um mercado saturado.`;
+    const sample = reports.find((r) => !r.suppressed)!;
+    const overclaimText = `Em ${sample.city}, há ${sample.establishments} unidades locais, indicando um mercado saturado.`;
     const check = verifyNarrative(overclaimText, sample, false);
 
     expect(check.status).toBe("blocked");
     expect(check.semanticChecks.some((c) => !c.passed && c.rule.includes("Prudência"))).toBe(true);
   });
 
-  it("aplica sigilo estatístico quando há menos de 5 estabelecimentos e bloqueia vazamento", () => {
-    const smallCellReport: ReportFacts = {
-      ...reports[0],
-      city: "Cabaceiras",
-      citySlug: "cabaceiras",
-      population: 5600,
-      establishments: 3,
-      perThousand: 0.54,
-      openings12m: 1,
-      closings12m: 0,
-      balance12m: 1,
-    };
+  it("protege células reais suprimidas (< 5) e bloqueia vazamento de contagem sensível", () => {
+    const suppressedReport = reports.find((r) => r.suppressed)!;
+    const safeResult = buildNarrative(suppressedReport);
 
-    const safeResult = buildNarrative(smallCellReport);
     expect(safeResult.suppressed).toBe(true);
     expect(safeResult.status).toBe("approved");
     expect(safeResult.text).toContain(`menos de ${MIN_STATISTICAL_CELL}`);
-    expect(safeResult.verifiedNumbers.some((n) => n.normalized === 3)).toBe(false);
 
     const leakyCheck = verifyNarrative(
-      `Em Cabaceiras existem exatamente 3 estabelecimentos ativos.`,
-      smallCellReport,
+      `Em ${suppressedReport.city} existem exatamente 3 unidades locais ativas.`,
+      suppressedReport,
       true,
     );
     expect(leakyCheck.status).toBe("blocked");

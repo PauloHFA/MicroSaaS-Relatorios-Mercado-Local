@@ -4,3 +4,9 @@ dist/
 .env
 .env.local
 coverage/
+__pycache__/
+*.pyc
+.pytest_cache/
+pipeline/data/raw/
+pipeline/data/warehouse/
+

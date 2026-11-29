@@ -1,0 +1,3517 @@
+{
+  "pipelineMeta": {
+    "generatedAt": "2026-11-29T05:19:17.384369+00:00",
+    "engine": "Python + DuckDB + Parquet",
+    "mode": "official-ibge-sidra",
+    "minStatisticalCell": 5,
+    "totalReports": 50,
+    "suppressedReports": 13,
+    "municipalitiesCount": 5,
+    "sectorsCount": 10
+  },
+  "reports": [
+    {
+      "id": "joao-pessoa-academias",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "academias",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Academias",
+      "cnae": "CNAE 9313-1",
+      "cnaeOfficialName": "Atividades de condicionamento físico",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 334,
+      "previousEstablishments": 308,
+      "balanceYoY": 26,
+      "perThousand": 0.37,
+      "formalJobs": 1209,
+      "jobsBalanceYoY": 147,
+      "averageSalary": 1344,
+      "stateAvgPerThousand": 0.38,
+      "stateAvgSalary": 1284,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 288,
+          "empregos": 948,
+          "salarioMedio": 1271
+        },
+        {
+          "ano": "2023",
+          "unidades": 308,
+          "empregos": 1062,
+          "salarioMedio": 1392
+        },
+        {
+          "ano": "2024",
+          "unidades": 334,
+          "empregos": 1209,
+          "salarioMedio": 1344
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-clinicas-medicas-e-odontologicas",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "clinicas-medicas-e-odontologicas",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Clínicas médicas e odontológicas",
+      "cnae": "CNAE 8630-5",
+      "cnaeOfficialName": "Atividades de atenção ambulatorial executadas por médicos e odontólogos",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 2537,
+      "previousEstablishments": 2107,
+      "balanceYoY": 430,
+      "perThousand": 2.8,
+      "formalJobs": 2542,
+      "jobsBalanceYoY": 262,
+      "averageSalary": 1879,
+      "stateAvgPerThousand": 2.24,
+      "stateAvgSalary": 1710,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 1747,
+          "empregos": 1992,
+          "salarioMedio": 1582
+        },
+        {
+          "ano": "2023",
+          "unidades": 2107,
+          "empregos": 2280,
+          "salarioMedio": 1735
+        },
+        {
+          "ano": "2024",
+          "unidades": 2537,
+          "empregos": 2542,
+          "salarioMedio": 1879
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-farmacias",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "farmacias",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Farmácias",
+      "cnae": "CNAE 4771-7",
+      "cnaeOfficialName": "Comércio varejista de produtos farmacêuticos para uso humano e veterinário",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 493,
+      "previousEstablishments": 488,
+      "balanceYoY": 5,
+      "perThousand": 0.54,
+      "formalJobs": 3262,
+      "jobsBalanceYoY": 223,
+      "averageSalary": 2492,
+      "stateAvgPerThousand": 0.77,
+      "stateAvgSalary": 2170,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 454,
+          "empregos": 2970,
+          "salarioMedio": 2178
+        },
+        {
+          "ano": "2023",
+          "unidades": 488,
+          "empregos": 3039,
+          "salarioMedio": 2420
+        },
+        {
+          "ano": "2024",
+          "unidades": 493,
+          "empregos": 3262,
+          "salarioMedio": 2492
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-lojas-de-vestuario",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "lojas-de-vestuario",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Lojas de vestuário",
+      "cnae": "CNAE 4781-4",
+      "cnaeOfficialName": "Comércio varejista de artigos do vestuário e acessórios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 1076,
+      "previousEstablishments": 1096,
+      "balanceYoY": -20,
+      "perThousand": 1.19,
+      "formalJobs": 3471,
+      "jobsBalanceYoY": 245,
+      "averageSalary": 1715,
+      "stateAvgPerThousand": 1.35,
+      "stateAvgSalary": 1630,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 1050,
+          "empregos": 3086,
+          "salarioMedio": 1561
+        },
+        {
+          "ano": "2023",
+          "unidades": 1096,
+          "empregos": 3226,
+          "salarioMedio": 1698
+        },
+        {
+          "ano": "2024",
+          "unidades": 1076,
+          "empregos": 3471,
+          "salarioMedio": 1715
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-padarias",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "padarias",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Padarias",
+      "cnae": "CNAE 4721-1",
+      "cnaeOfficialName": "Comércio varejista de produtos de padaria, laticínio, doces, balas e semelhantes",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 237,
+      "previousEstablishments": 234,
+      "balanceYoY": 3,
+      "perThousand": 0.26,
+      "formalJobs": 796,
+      "jobsBalanceYoY": -51,
+      "averageSalary": 1579,
+      "stateAvgPerThousand": 0.22,
+      "stateAvgSalary": 1502,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 233,
+          "empregos": 698,
+          "salarioMedio": 1386
+        },
+        {
+          "ano": "2023",
+          "unidades": 234,
+          "empregos": 847,
+          "salarioMedio": 1452
+        },
+        {
+          "ano": "2024",
+          "unidades": 237,
+          "empregos": 796,
+          "salarioMedio": 1579
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-restaurantes",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "restaurantes",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Restaurantes",
+      "cnae": "CNAE 5611-2",
+      "cnaeOfficialName": "Restaurantes e outros estabelecimentos de serviços de alimentação e bebidas",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 1804,
+      "previousEstablishments": 1765,
+      "balanceYoY": 39,
+      "perThousand": 1.99,
+      "formalJobs": 10147,
+      "jobsBalanceYoY": 105,
+      "averageSalary": 1630,
+      "stateAvgPerThousand": 1.46,
+      "stateAvgSalary": 1547,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 1642,
+          "empregos": 9061,
+          "salarioMedio": 1364
+        },
+        {
+          "ano": "2023",
+          "unidades": 1765,
+          "empregos": 10042,
+          "salarioMedio": 1505
+        },
+        {
+          "ano": "2024",
+          "unidades": 1804,
+          "empregos": 10147,
+          "salarioMedio": 1630
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-saloes-e-barbearias",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "saloes-e-barbearias",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Salões e barbearias",
+      "cnae": "CNAE 9602-5",
+      "cnaeOfficialName": "Cabeleireiros e outras atividades de tratamento de beleza",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 478,
+      "previousEstablishments": 452,
+      "balanceYoY": 26,
+      "perThousand": 0.53,
+      "formalJobs": 626,
+      "jobsBalanceYoY": -118,
+      "averageSalary": 1729,
+      "stateAvgPerThousand": 0.35,
+      "stateAvgSalary": 1578,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 422,
+          "empregos": 654,
+          "salarioMedio": 1399
+        },
+        {
+          "ano": "2023",
+          "unidades": 452,
+          "empregos": 744,
+          "salarioMedio": 1503
+        },
+        {
+          "ano": "2024",
+          "unidades": 478,
+          "empregos": 626,
+          "salarioMedio": 1729
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-servicos-pessoais-e-pet",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "servicos-pessoais-e-pet",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Serviços pessoais e pet",
+      "cnae": "CNAE 9609-2",
+      "cnaeOfficialName": "Atividades de serviços pessoais não especificadas anteriormente (inclui higiene animal)",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 77,
+      "previousEstablishments": 68,
+      "balanceYoY": 9,
+      "perThousand": 0.08,
+      "formalJobs": 183,
+      "jobsBalanceYoY": 7,
+      "averageSalary": 1644,
+      "stateAvgPerThousand": 0.07,
+      "stateAvgSalary": 1501,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 62,
+          "empregos": 222,
+          "salarioMedio": 1161
+        },
+        {
+          "ano": "2023",
+          "unidades": 68,
+          "empregos": 176,
+          "salarioMedio": 1617
+        },
+        {
+          "ano": "2024",
+          "unidades": 77,
+          "empregos": 183,
+          "salarioMedio": 1644
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-supermercados-e-mercadinhos",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "supermercados-e-mercadinhos",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Supermercados e mercadinhos",
+      "cnae": "CNAE 4711-3",
+      "cnaeOfficialName": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 113,
+      "previousEstablishments": 123,
+      "balanceYoY": -10,
+      "perThousand": 0.12,
+      "formalJobs": 6834,
+      "jobsBalanceYoY": 102,
+      "averageSalary": 1931,
+      "stateAvgPerThousand": 0.21,
+      "stateAvgSalary": 1964,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 121,
+          "empregos": 6426,
+          "salarioMedio": 1714
+        },
+        {
+          "ano": "2023",
+          "unidades": 123,
+          "empregos": 6732,
+          "salarioMedio": 1925
+        },
+        {
+          "ano": "2024",
+          "unidades": 113,
+          "empregos": 6834,
+          "salarioMedio": 1931
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "joao-pessoa-oticas",
+      "ibgeCode": "2507507",
+      "citySlug": "joao-pessoa",
+      "sectorSlug": "oticas",
+      "city": "João Pessoa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Óticas",
+      "cnae": "CNAE 4774-1",
+      "cnaeOfficialName": "Comércio varejista de artigos de óptica",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 906093,
+      "populationYear": "2026",
+      "census2022Population": 833932,
+      "municipalGdpThousands": 28442131,
+      "gdpYear": "2023",
+      "establishments": 298,
+      "previousEstablishments": 297,
+      "balanceYoY": 1,
+      "perThousand": 0.33,
+      "formalJobs": 639,
+      "jobsBalanceYoY": 33,
+      "averageSalary": 1738,
+      "stateAvgPerThousand": 0.34,
+      "stateAvgSalary": 1609,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 268,
+          "empregos": 601,
+          "salarioMedio": 1542
+        },
+        {
+          "ano": "2023",
+          "unidades": 297,
+          "empregos": 606,
+          "salarioMedio": 1658
+        },
+        {
+          "ano": "2024",
+          "unidades": 298,
+          "empregos": 639,
+          "salarioMedio": 1738
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-academias",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "academias",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Academias",
+      "cnae": "CNAE 9313-1",
+      "cnaeOfficialName": "Atividades de condicionamento físico",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 165,
+      "previousEstablishments": 146,
+      "balanceYoY": 19,
+      "perThousand": 0.37,
+      "formalJobs": 469,
+      "jobsBalanceYoY": 55,
+      "averageSalary": 1282,
+      "stateAvgPerThousand": 0.38,
+      "stateAvgSalary": 1284,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 134,
+          "empregos": 370,
+          "salarioMedio": 1198
+        },
+        {
+          "ano": "2023",
+          "unidades": 146,
+          "empregos": 414,
+          "salarioMedio": 1294
+        },
+        {
+          "ano": "2024",
+          "unidades": 165,
+          "empregos": 469,
+          "salarioMedio": 1282
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-clinicas-medicas-e-odontologicas",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "clinicas-medicas-e-odontologicas",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Clínicas médicas e odontológicas",
+      "cnae": "CNAE 8630-5",
+      "cnaeOfficialName": "Atividades de atenção ambulatorial executadas por médicos e odontólogos",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 1025,
+      "previousEstablishments": 850,
+      "balanceYoY": 175,
+      "perThousand": 2.29,
+      "formalJobs": 1884,
+      "jobsBalanceYoY": 334,
+      "averageSalary": 1858,
+      "stateAvgPerThousand": 2.24,
+      "stateAvgSalary": 1710,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 692,
+          "empregos": 1043,
+          "salarioMedio": 1489
+        },
+        {
+          "ano": "2023",
+          "unidades": 850,
+          "empregos": 1550,
+          "salarioMedio": 1619
+        },
+        {
+          "ano": "2024",
+          "unidades": 1025,
+          "empregos": 1884,
+          "salarioMedio": 1858
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-farmacias",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "farmacias",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Farmácias",
+      "cnae": "CNAE 4771-7",
+      "cnaeOfficialName": "Comércio varejista de produtos farmacêuticos para uso humano e veterinário",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 352,
+      "previousEstablishments": 351,
+      "balanceYoY": 1,
+      "perThousand": 0.79,
+      "formalJobs": 1789,
+      "jobsBalanceYoY": 162,
+      "averageSalary": 2021,
+      "stateAvgPerThousand": 0.77,
+      "stateAvgSalary": 2170,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 326,
+          "empregos": 1567,
+          "salarioMedio": 1879
+        },
+        {
+          "ano": "2023",
+          "unidades": 351,
+          "empregos": 1627,
+          "salarioMedio": 1987
+        },
+        {
+          "ano": "2024",
+          "unidades": 352,
+          "empregos": 1789,
+          "salarioMedio": 2021
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-lojas-de-vestuario",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "lojas-de-vestuario",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Lojas de vestuário",
+      "cnae": "CNAE 4781-4",
+      "cnaeOfficialName": "Comércio varejista de artigos do vestuário e acessórios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 485,
+      "previousEstablishments": 461,
+      "balanceYoY": 24,
+      "perThousand": 1.09,
+      "formalJobs": 1388,
+      "jobsBalanceYoY": 104,
+      "averageSalary": 1542,
+      "stateAvgPerThousand": 1.35,
+      "stateAvgSalary": 1630,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 440,
+          "empregos": 1273,
+          "salarioMedio": 1394
+        },
+        {
+          "ano": "2023",
+          "unidades": 461,
+          "empregos": 1284,
+          "salarioMedio": 1573
+        },
+        {
+          "ano": "2024",
+          "unidades": 485,
+          "empregos": 1388,
+          "salarioMedio": 1542
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-padarias",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "padarias",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Padarias",
+      "cnae": "CNAE 4721-1",
+      "cnaeOfficialName": "Comércio varejista de produtos de padaria, laticínio, doces, balas e semelhantes",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 113,
+      "previousEstablishments": 108,
+      "balanceYoY": 5,
+      "perThousand": 0.25,
+      "formalJobs": 322,
+      "jobsBalanceYoY": 8,
+      "averageSalary": 1485,
+      "stateAvgPerThousand": 0.22,
+      "stateAvgSalary": 1502,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 96,
+          "empregos": 309,
+          "salarioMedio": 1186
+        },
+        {
+          "ano": "2023",
+          "unidades": 108,
+          "empregos": 314,
+          "salarioMedio": 1385
+        },
+        {
+          "ano": "2024",
+          "unidades": 113,
+          "empregos": 322,
+          "salarioMedio": 1485
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-restaurantes",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "restaurantes",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Restaurantes",
+      "cnae": "CNAE 5611-2",
+      "cnaeOfficialName": "Restaurantes e outros estabelecimentos de serviços de alimentação e bebidas",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 582,
+      "previousEstablishments": 547,
+      "balanceYoY": 35,
+      "perThousand": 1.3,
+      "formalJobs": 2560,
+      "jobsBalanceYoY": -2,
+      "averageSalary": 1615,
+      "stateAvgPerThousand": 1.46,
+      "stateAvgSalary": 1547,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 509,
+          "empregos": 2349,
+          "salarioMedio": 1238
+        },
+        {
+          "ano": "2023",
+          "unidades": 547,
+          "empregos": 2562,
+          "salarioMedio": 1391
+        },
+        {
+          "ano": "2024",
+          "unidades": 582,
+          "empregos": 2560,
+          "salarioMedio": 1615
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-saloes-e-barbearias",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "saloes-e-barbearias",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Salões e barbearias",
+      "cnae": "CNAE 9602-5",
+      "cnaeOfficialName": "Cabeleireiros e outras atividades de tratamento de beleza",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 174,
+      "previousEstablishments": 171,
+      "balanceYoY": 3,
+      "perThousand": 0.39,
+      "formalJobs": 265,
+      "jobsBalanceYoY": -16,
+      "averageSalary": 1419,
+      "stateAvgPerThousand": 0.35,
+      "stateAvgSalary": 1578,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 166,
+          "empregos": 281,
+          "salarioMedio": 1274
+        },
+        {
+          "ano": "2023",
+          "unidades": 171,
+          "empregos": 281,
+          "salarioMedio": 1266
+        },
+        {
+          "ano": "2024",
+          "unidades": 174,
+          "empregos": 265,
+          "salarioMedio": 1419
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-servicos-pessoais-e-pet",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "servicos-pessoais-e-pet",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Serviços pessoais e pet",
+      "cnae": "CNAE 9609-2",
+      "cnaeOfficialName": "Atividades de serviços pessoais não especificadas anteriormente (inclui higiene animal)",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 29,
+      "previousEstablishments": 33,
+      "balanceYoY": -4,
+      "perThousand": 0.06,
+      "formalJobs": 60,
+      "jobsBalanceYoY": 3,
+      "averageSalary": 1358,
+      "stateAvgPerThousand": 0.07,
+      "stateAvgSalary": 1501,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 33,
+          "empregos": 53,
+          "salarioMedio": 1160
+        },
+        {
+          "ano": "2023",
+          "unidades": 33,
+          "empregos": 57,
+          "salarioMedio": 1402
+        },
+        {
+          "ano": "2024",
+          "unidades": 29,
+          "empregos": 60,
+          "salarioMedio": 1358
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-supermercados-e-mercadinhos",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "supermercados-e-mercadinhos",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Supermercados e mercadinhos",
+      "cnae": "CNAE 4711-3",
+      "cnaeOfficialName": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 55,
+      "previousEstablishments": 59,
+      "balanceYoY": -4,
+      "perThousand": 0.12,
+      "formalJobs": 2176,
+      "jobsBalanceYoY": -412,
+      "averageSalary": 1895,
+      "stateAvgPerThousand": 0.21,
+      "stateAvgSalary": 1964,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 55,
+          "empregos": 2225,
+          "salarioMedio": 1672
+        },
+        {
+          "ano": "2023",
+          "unidades": 59,
+          "empregos": 2588,
+          "salarioMedio": 1894
+        },
+        {
+          "ano": "2024",
+          "unidades": 55,
+          "empregos": 2176,
+          "salarioMedio": 1895
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "campina-grande-oticas",
+      "ibgeCode": "2504009",
+      "citySlug": "campina-grande",
+      "sectorSlug": "oticas",
+      "city": "Campina Grande",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Óticas",
+      "cnae": "CNAE 4774-1",
+      "cnaeOfficialName": "Comércio varejista de artigos de óptica",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 446720,
+      "populationYear": "2026",
+      "census2022Population": 419379,
+      "municipalGdpThousands": 12908743,
+      "gdpYear": "2023",
+      "establishments": 142,
+      "previousEstablishments": 140,
+      "balanceYoY": 2,
+      "perThousand": 0.32,
+      "formalJobs": 327,
+      "jobsBalanceYoY": 32,
+      "averageSalary": 1602,
+      "stateAvgPerThousand": 0.34,
+      "stateAvgSalary": 1609,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 139,
+          "empregos": 294,
+          "salarioMedio": 1362
+        },
+        {
+          "ano": "2023",
+          "unidades": 140,
+          "empregos": 295,
+          "salarioMedio": 1589
+        },
+        {
+          "ano": "2024",
+          "unidades": 142,
+          "empregos": 327,
+          "salarioMedio": 1602
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-academias",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "academias",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Academias",
+      "cnae": "CNAE 9313-1",
+      "cnaeOfficialName": "Atividades de condicionamento físico",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 50,
+      "previousEstablishments": 44,
+      "balanceYoY": 6,
+      "perThousand": 0.46,
+      "formalJobs": 70,
+      "jobsBalanceYoY": 10,
+      "averageSalary": 1278,
+      "stateAvgPerThousand": 0.38,
+      "stateAvgSalary": 1284,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 44,
+          "empregos": 54,
+          "salarioMedio": 1161
+        },
+        {
+          "ano": "2023",
+          "unidades": 44,
+          "empregos": 60,
+          "salarioMedio": 1363
+        },
+        {
+          "ano": "2024",
+          "unidades": 50,
+          "empregos": 70,
+          "salarioMedio": 1278
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-clinicas-medicas-e-odontologicas",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "clinicas-medicas-e-odontologicas",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Clínicas médicas e odontológicas",
+      "cnae": "CNAE 8630-5",
+      "cnaeOfficialName": "Atividades de atenção ambulatorial executadas por médicos e odontólogos",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 235,
+      "previousEstablishments": 207,
+      "balanceYoY": 28,
+      "perThousand": 2.17,
+      "formalJobs": 225,
+      "jobsBalanceYoY": 16,
+      "averageSalary": 1548,
+      "stateAvgPerThousand": 2.24,
+      "stateAvgSalary": 1710,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 168,
+          "empregos": 171,
+          "salarioMedio": 1307
+        },
+        {
+          "ano": "2023",
+          "unidades": 207,
+          "empregos": 209,
+          "salarioMedio": 1348
+        },
+        {
+          "ano": "2024",
+          "unidades": 235,
+          "empregos": 225,
+          "salarioMedio": 1548
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-farmacias",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "farmacias",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Farmácias",
+      "cnae": "CNAE 4771-7",
+      "cnaeOfficialName": "Comércio varejista de produtos farmacêuticos para uso humano e veterinário",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 87,
+      "previousEstablishments": 98,
+      "balanceYoY": -11,
+      "perThousand": 0.8,
+      "formalJobs": 382,
+      "jobsBalanceYoY": 11,
+      "averageSalary": 2085,
+      "stateAvgPerThousand": 0.77,
+      "stateAvgSalary": 2170,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 92,
+          "empregos": 401,
+          "salarioMedio": 1760
+        },
+        {
+          "ano": "2023",
+          "unidades": 98,
+          "empregos": 371,
+          "salarioMedio": 2018
+        },
+        {
+          "ano": "2024",
+          "unidades": 87,
+          "empregos": 382,
+          "salarioMedio": 2085
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-lojas-de-vestuario",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "lojas-de-vestuario",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Lojas de vestuário",
+      "cnae": "CNAE 4781-4",
+      "cnaeOfficialName": "Comércio varejista de artigos do vestuário e acessórios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 155,
+      "previousEstablishments": 162,
+      "balanceYoY": -7,
+      "perThousand": 1.43,
+      "formalJobs": 371,
+      "jobsBalanceYoY": -21,
+      "averageSalary": 1654,
+      "stateAvgPerThousand": 1.35,
+      "stateAvgSalary": 1630,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 153,
+          "empregos": 355,
+          "salarioMedio": 1434
+        },
+        {
+          "ano": "2023",
+          "unidades": 162,
+          "empregos": 392,
+          "salarioMedio": 1517
+        },
+        {
+          "ano": "2024",
+          "unidades": 155,
+          "empregos": 371,
+          "salarioMedio": 1654
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-padarias",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "padarias",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Padarias",
+      "cnae": "CNAE 4721-1",
+      "cnaeOfficialName": "Comércio varejista de produtos de padaria, laticínio, doces, balas e semelhantes",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 17,
+      "previousEstablishments": 17,
+      "balanceYoY": 0,
+      "perThousand": 0.16,
+      "formalJobs": 37,
+      "jobsBalanceYoY": -10,
+      "averageSalary": 1189,
+      "stateAvgPerThousand": 0.22,
+      "stateAvgSalary": 1502,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 17,
+          "empregos": 52,
+          "salarioMedio": 1207
+        },
+        {
+          "ano": "2023",
+          "unidades": 17,
+          "empregos": 47,
+          "salarioMedio": 1329
+        },
+        {
+          "ano": "2024",
+          "unidades": 17,
+          "empregos": 37,
+          "salarioMedio": 1189
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-restaurantes",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "restaurantes",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Restaurantes",
+      "cnae": "CNAE 5611-2",
+      "cnaeOfficialName": "Restaurantes e outros estabelecimentos de serviços de alimentação e bebidas",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 117,
+      "previousEstablishments": 115,
+      "balanceYoY": 2,
+      "perThousand": 1.08,
+      "formalJobs": 396,
+      "jobsBalanceYoY": 9,
+      "averageSalary": 1395,
+      "stateAvgPerThousand": 1.46,
+      "stateAvgSalary": 1547,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 118,
+          "empregos": 381,
+          "salarioMedio": 1296
+        },
+        {
+          "ano": "2023",
+          "unidades": 115,
+          "empregos": 387,
+          "salarioMedio": 1367
+        },
+        {
+          "ano": "2024",
+          "unidades": 117,
+          "empregos": 396,
+          "salarioMedio": 1395
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-saloes-e-barbearias",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "saloes-e-barbearias",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Salões e barbearias",
+      "cnae": "CNAE 9602-5",
+      "cnaeOfficialName": "Cabeleireiros e outras atividades de tratamento de beleza",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 19,
+      "previousEstablishments": 20,
+      "balanceYoY": -1,
+      "perThousand": 0.18,
+      "formalJobs": 31,
+      "jobsBalanceYoY": -1,
+      "averageSalary": 1824,
+      "stateAvgPerThousand": 0.35,
+      "stateAvgSalary": 1578,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 17,
+          "empregos": 30,
+          "salarioMedio": 1944
+        },
+        {
+          "ano": "2023",
+          "unidades": 20,
+          "empregos": 32,
+          "salarioMedio": 1565
+        },
+        {
+          "ano": "2024",
+          "unidades": 19,
+          "empregos": 31,
+          "salarioMedio": 1824
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-servicos-pessoais-e-pet",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "servicos-pessoais-e-pet",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Serviços pessoais e pet",
+      "cnae": "CNAE 9609-2",
+      "cnaeOfficialName": "Atividades de serviços pessoais não especificadas anteriormente (inclui higiene animal)",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.07,
+      "stateAvgSalary": 1501,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-supermercados-e-mercadinhos",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "supermercados-e-mercadinhos",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Supermercados e mercadinhos",
+      "cnae": "CNAE 4711-3",
+      "cnaeOfficialName": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 25,
+      "previousEstablishments": 21,
+      "balanceYoY": 4,
+      "perThousand": 0.23,
+      "formalJobs": 689,
+      "jobsBalanceYoY": -115,
+      "averageSalary": 2135,
+      "stateAvgPerThousand": 0.21,
+      "stateAvgSalary": 1964,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 19,
+          "empregos": 519,
+          "salarioMedio": 1875
+        },
+        {
+          "ano": "2023",
+          "unidades": 21,
+          "empregos": 804,
+          "salarioMedio": 1512
+        },
+        {
+          "ano": "2024",
+          "unidades": 25,
+          "empregos": 689,
+          "salarioMedio": 2135
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "patos-oticas",
+      "ibgeCode": "2510808",
+      "citySlug": "patos",
+      "sectorSlug": "oticas",
+      "city": "Patos",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Óticas",
+      "cnae": "CNAE 4774-1",
+      "cnaeOfficialName": "Comércio varejista de artigos de óptica",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 108416,
+      "populationYear": "2026",
+      "census2022Population": 103165,
+      "municipalGdpThousands": 2555214,
+      "gdpYear": "2023",
+      "establishments": 51,
+      "previousEstablishments": 53,
+      "balanceYoY": -2,
+      "perThousand": 0.47,
+      "formalJobs": 101,
+      "jobsBalanceYoY": -4,
+      "averageSalary": 1598,
+      "stateAvgPerThousand": 0.34,
+      "stateAvgSalary": 1609,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 55,
+          "empregos": 111,
+          "salarioMedio": 1361
+        },
+        {
+          "ano": "2023",
+          "unidades": 53,
+          "empregos": 105,
+          "salarioMedio": 1514
+        },
+        {
+          "ano": "2024",
+          "unidades": 51,
+          "empregos": 101,
+          "salarioMedio": 1598
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-academias",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "academias",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Academias",
+      "cnae": "CNAE 9313-1",
+      "cnaeOfficialName": "Atividades de condicionamento físico",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 21,
+      "previousEstablishments": 20,
+      "balanceYoY": 1,
+      "perThousand": 0.3,
+      "formalJobs": 35,
+      "jobsBalanceYoY": 11,
+      "averageSalary": 1233,
+      "stateAvgPerThousand": 0.38,
+      "stateAvgSalary": 1284,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 16,
+          "empregos": 11,
+          "salarioMedio": 1133
+        },
+        {
+          "ano": "2023",
+          "unidades": 20,
+          "empregos": 24,
+          "salarioMedio": 942
+        },
+        {
+          "ano": "2024",
+          "unidades": 21,
+          "empregos": 35,
+          "salarioMedio": 1233
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-clinicas-medicas-e-odontologicas",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "clinicas-medicas-e-odontologicas",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Clínicas médicas e odontológicas",
+      "cnae": "CNAE 8630-5",
+      "cnaeOfficialName": "Atividades de atenção ambulatorial executadas por médicos e odontólogos",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 120,
+      "previousEstablishments": 102,
+      "balanceYoY": 18,
+      "perThousand": 1.71,
+      "formalJobs": 104,
+      "jobsBalanceYoY": 11,
+      "averageSalary": 1554,
+      "stateAvgPerThousand": 2.24,
+      "stateAvgSalary": 1710,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 81,
+          "empregos": 70,
+          "salarioMedio": 1337
+        },
+        {
+          "ano": "2023",
+          "unidades": 102,
+          "empregos": 93,
+          "salarioMedio": 1438
+        },
+        {
+          "ano": "2024",
+          "unidades": 120,
+          "empregos": 104,
+          "salarioMedio": 1554
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-farmacias",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "farmacias",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Farmácias",
+      "cnae": "CNAE 4771-7",
+      "cnaeOfficialName": "Comércio varejista de produtos farmacêuticos para uso humano e veterinário",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 68,
+      "previousEstablishments": 66,
+      "balanceYoY": 2,
+      "perThousand": 0.97,
+      "formalJobs": 185,
+      "jobsBalanceYoY": 11,
+      "averageSalary": 2081,
+      "stateAvgPerThousand": 0.77,
+      "stateAvgSalary": 2170,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 63,
+          "empregos": 166,
+          "salarioMedio": 1795
+        },
+        {
+          "ano": "2023",
+          "unidades": 66,
+          "empregos": 174,
+          "salarioMedio": 2091
+        },
+        {
+          "ano": "2024",
+          "unidades": 68,
+          "empregos": 185,
+          "salarioMedio": 2081
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-lojas-de-vestuario",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "lojas-de-vestuario",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Lojas de vestuário",
+      "cnae": "CNAE 4781-4",
+      "cnaeOfficialName": "Comércio varejista de artigos do vestuário e acessórios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 119,
+      "previousEstablishments": 119,
+      "balanceYoY": 0,
+      "perThousand": 1.69,
+      "formalJobs": 165,
+      "jobsBalanceYoY": -2,
+      "averageSalary": 1607,
+      "stateAvgPerThousand": 1.35,
+      "stateAvgSalary": 1630,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 123,
+          "empregos": 162,
+          "salarioMedio": 1373
+        },
+        {
+          "ano": "2023",
+          "unidades": 119,
+          "empregos": 167,
+          "salarioMedio": 1536
+        },
+        {
+          "ano": "2024",
+          "unidades": 119,
+          "empregos": 165,
+          "salarioMedio": 1607
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-padarias",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "padarias",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Padarias",
+      "cnae": "CNAE 4721-1",
+      "cnaeOfficialName": "Comércio varejista de produtos de padaria, laticínio, doces, balas e semelhantes",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 15,
+      "previousEstablishments": 14,
+      "balanceYoY": 1,
+      "perThousand": 0.21,
+      "formalJobs": 24,
+      "jobsBalanceYoY": 1,
+      "averageSalary": 1756,
+      "stateAvgPerThousand": 0.22,
+      "stateAvgSalary": 1502,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 15,
+          "empregos": 18,
+          "salarioMedio": 1239
+        },
+        {
+          "ano": "2023",
+          "unidades": 14,
+          "empregos": 23,
+          "salarioMedio": 1274
+        },
+        {
+          "ano": "2024",
+          "unidades": 15,
+          "empregos": 24,
+          "salarioMedio": 1756
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-restaurantes",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "restaurantes",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Restaurantes",
+      "cnae": "CNAE 5611-2",
+      "cnaeOfficialName": "Restaurantes e outros estabelecimentos de serviços de alimentação e bebidas",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 1.46,
+      "stateAvgSalary": 1547,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-saloes-e-barbearias",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "saloes-e-barbearias",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Salões e barbearias",
+      "cnae": "CNAE 9602-5",
+      "cnaeOfficialName": "Cabeleireiros e outras atividades de tratamento de beleza",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 20,
+      "previousEstablishments": 19,
+      "balanceYoY": 1,
+      "perThousand": 0.28,
+      "formalJobs": 19,
+      "jobsBalanceYoY": 3,
+      "averageSalary": 1340,
+      "stateAvgPerThousand": 0.35,
+      "stateAvgSalary": 1578,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 18,
+          "empregos": 19,
+          "salarioMedio": 1032
+        },
+        {
+          "ano": "2023",
+          "unidades": 19,
+          "empregos": 16,
+          "salarioMedio": 1385
+        },
+        {
+          "ano": "2024",
+          "unidades": 20,
+          "empregos": 19,
+          "salarioMedio": 1340
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-servicos-pessoais-e-pet",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "servicos-pessoais-e-pet",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Serviços pessoais e pet",
+      "cnae": "CNAE 9609-2",
+      "cnaeOfficialName": "Atividades de serviços pessoais não especificadas anteriormente (inclui higiene animal)",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.07,
+      "stateAvgSalary": 1501,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-supermercados-e-mercadinhos",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "supermercados-e-mercadinhos",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Supermercados e mercadinhos",
+      "cnae": "CNAE 4711-3",
+      "cnaeOfficialName": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 26,
+      "previousEstablishments": 28,
+      "balanceYoY": -2,
+      "perThousand": 0.37,
+      "formalJobs": 322,
+      "jobsBalanceYoY": -5,
+      "averageSalary": 1893,
+      "stateAvgPerThousand": 0.21,
+      "stateAvgSalary": 1964,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 30,
+          "empregos": 105,
+          "salarioMedio": 1851
+        },
+        {
+          "ano": "2023",
+          "unidades": 28,
+          "empregos": 327,
+          "salarioMedio": 1655
+        },
+        {
+          "ano": "2024",
+          "unidades": 26,
+          "empregos": 322,
+          "salarioMedio": 1893
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "sousa-oticas",
+      "ibgeCode": "2516201",
+      "citySlug": "sousa",
+      "sectorSlug": "oticas",
+      "city": "Sousa",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Óticas",
+      "cnae": "CNAE 4774-1",
+      "cnaeOfficialName": "Comércio varejista de artigos de óptica",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": false,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 70247,
+      "populationYear": "2026",
+      "census2022Population": 67259,
+      "municipalGdpThousands": 1714770,
+      "gdpYear": "2023",
+      "establishments": 17,
+      "previousEstablishments": 15,
+      "balanceYoY": 2,
+      "perThousand": 0.24,
+      "formalJobs": 43,
+      "jobsBalanceYoY": 4,
+      "averageSalary": 1499,
+      "stateAvgPerThousand": 0.34,
+      "stateAvgSalary": 1609,
+      "annualSeries": [
+        {
+          "ano": "2022",
+          "unidades": 17,
+          "empregos": 46,
+          "salarioMedio": 1326
+        },
+        {
+          "ano": "2023",
+          "unidades": 15,
+          "empregos": 39,
+          "salarioMedio": 1389
+        },
+        {
+          "ano": "2024",
+          "unidades": 17,
+          "empregos": 43,
+          "salarioMedio": 1499
+        }
+      ],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-academias",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "academias",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Academias",
+      "cnae": "CNAE 9313-1",
+      "cnaeOfficialName": "Atividades de condicionamento físico",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.38,
+      "stateAvgSalary": 1284,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-clinicas-medicas-e-odontologicas",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "clinicas-medicas-e-odontologicas",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Clínicas médicas e odontológicas",
+      "cnae": "CNAE 8630-5",
+      "cnaeOfficialName": "Atividades de atenção ambulatorial executadas por médicos e odontólogos",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 2.24,
+      "stateAvgSalary": 1710,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-farmacias",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "farmacias",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Farmácias",
+      "cnae": "CNAE 4771-7",
+      "cnaeOfficialName": "Comércio varejista de produtos farmacêuticos para uso humano e veterinário",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.77,
+      "stateAvgSalary": 2170,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-lojas-de-vestuario",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "lojas-de-vestuario",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Lojas de vestuário",
+      "cnae": "CNAE 4781-4",
+      "cnaeOfficialName": "Comércio varejista de artigos do vestuário e acessórios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 1.35,
+      "stateAvgSalary": 1630,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-padarias",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "padarias",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Padarias",
+      "cnae": "CNAE 4721-1",
+      "cnaeOfficialName": "Comércio varejista de produtos de padaria, laticínio, doces, balas e semelhantes",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.22,
+      "stateAvgSalary": 1502,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-restaurantes",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "restaurantes",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Restaurantes",
+      "cnae": "CNAE 5611-2",
+      "cnaeOfficialName": "Restaurantes e outros estabelecimentos de serviços de alimentação e bebidas",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 1.46,
+      "stateAvgSalary": 1547,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-saloes-e-barbearias",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "saloes-e-barbearias",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Salões e barbearias",
+      "cnae": "CNAE 9602-5",
+      "cnaeOfficialName": "Cabeleireiros e outras atividades de tratamento de beleza",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.35,
+      "stateAvgSalary": 1578,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-servicos-pessoais-e-pet",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "servicos-pessoais-e-pet",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Serviços pessoais e pet",
+      "cnae": "CNAE 9609-2",
+      "cnaeOfficialName": "Atividades de serviços pessoais não especificadas anteriormente (inclui higiene animal)",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.07,
+      "stateAvgSalary": 1501,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-supermercados-e-mercadinhos",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "supermercados-e-mercadinhos",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Supermercados e mercadinhos",
+      "cnae": "CNAE 4711-3",
+      "cnaeOfficialName": "Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.21,
+      "stateAvgSalary": 1964,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "cabaceiras-oticas",
+      "ibgeCode": "2503100",
+      "citySlug": "cabaceiras",
+      "sectorSlug": "oticas",
+      "city": "Cabaceiras",
+      "state": "PB",
+      "stateName": "Paraíba",
+      "sector": "Óticas",
+      "cnae": "CNAE 4774-1",
+      "cnaeOfficialName": "Comércio varejista de artigos de óptica",
+      "sample": false,
+      "dataOrigin": "official-ibge",
+      "suppressed": true,
+      "latestYear": 2024,
+      "previousYear": 2023,
+      "population": 5557,
+      "populationYear": "2026",
+      "census2022Population": 5335,
+      "municipalGdpThousands": 171069,
+      "gdpYear": "2023",
+      "establishments": null,
+      "previousEstablishments": null,
+      "balanceYoY": null,
+      "perThousand": null,
+      "formalJobs": null,
+      "jobsBalanceYoY": null,
+      "averageSalary": null,
+      "stateAvgPerThousand": 0.34,
+      "stateAvgSalary": 1609,
+      "annualSeries": [],
+      "updatedAt": "29 de novembro de 2026",
+      "sources": [
+        {
+          "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
+          "referenceDate": "Série anual 2022–2024",
+          "scope": "Unidades locais ativas, pessoal ocupado assalariado e massa salarial anual por classe CNAE 2.0 (salário médio = massa salarial / assalariados / 13)",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Estimativas Populacionais (Tabela 6579) e Censo 2022 (Tabela 4714)",
+          "referenceDate": "Estimativa 2026 / Censo 2022",
+          "scope": "População residente municipal para cálculo da densidade por mil habitantes",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        },
+        {
+          "name": "IBGE — Produto Interno Bruto dos Municípios (Tabela 5938)",
+          "referenceDate": "Ano-base 2023",
+          "scope": "PIB municipal a preços correntes (R$ mil) para contextualização do porte econômico local",
+          "attribution": "IBGE / SIDRA",
+          "official": true
+        }
+      ]
+    }
+  ]
+}

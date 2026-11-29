@@ -6,7 +6,6 @@ import {
   Legend,
   Line,
   LineChart,
-  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -14,7 +13,13 @@ import {
 } from "recharts";
 import { ArrowLeft, ArrowUpRight, Check, Copy, LineChart as LineChartIcon, Plus, X } from "lucide-react";
 import { reports, type ReportFacts } from "../data/reports";
-import { formatCurrency, formatDecimal, formatNumber, formatSigned } from "../data/reportEngine";
+import {
+  formatCurrency,
+  formatDecimal,
+  formatNumber,
+  formatSigned,
+  MIN_STATISTICAL_CELL,
+} from "../data/reportEngine";
 import { trackEvent } from "../lib/leads";
 
 type ComparePageProps = {
@@ -26,6 +31,11 @@ type ComparePageProps = {
 };
 
 const SERIES_COLORS = ["#138a72", "#d69a62", "#2b5b84"];
+
+function maxNonNull(values: Array<number | null>): number | null {
+  const nums = values.filter((v): v is number => v !== null);
+  return nums.length > 0 ? Math.max(...nums) : null;
+}
 
 export default function ComparePage({
   selectedIds,
@@ -45,11 +55,15 @@ export default function ComparePage({
     if (resolved.length >= 2) return resolved.slice(0, 3);
     if (resolved.length === 1) {
       const peer = reports.find(
-        (item) => item.id !== resolved[0].id && item.sector === resolved[0].sector,
+        (item) => item.id !== resolved[0].id && item.sector === resolved[0].sector && !item.suppressed,
       );
       return peer ? [resolved[0], peer] : resolved;
     }
-    return [reports[0], reports[10], reports[20]].filter(Boolean);
+
+    const defaultPadarias = reports
+      .filter((item) => item.sector === "Padarias" && !item.suppressed)
+      .slice(0, 3);
+    return defaultPadarias.length >= 2 ? defaultPadarias : reports.slice(0, 3);
   }, [selectedIds]);
 
   const availableToAdd = useMemo(
@@ -60,21 +74,22 @@ export default function ComparePage({
   const barData = useMemo(
     () =>
       selectedReports.map((item) => ({
-        name: `${item.city}`,
+        name: item.city,
         fullLabel: `${item.city} · ${item.sector}`,
-        densidade: item.perThousand,
-        salario: item.averageSalary,
-        estabelecimentos: item.establishments,
+        densidade: item.perThousand ?? 0,
+        salario: item.averageSalary ?? 0,
+        estabelecimentos: item.establishments ?? 0,
       })),
     [selectedReports],
   );
 
-  const cagedOverlayData = useMemo(() => {
-    const baseMonths = selectedReports[0]?.cagedTrend ?? [];
-    return baseMonths.map((point, idx) => {
-      const row: Record<string, string | number> = { mes: point.mes };
+  const jobsOverlayData = useMemo(() => {
+    const years = ["2022", "2023", "2024"];
+    return years.map((ano) => {
+      const row: Record<string, string | number> = { ano };
       selectedReports.forEach((rep) => {
-        row[rep.id] = rep.cagedTrend[idx]?.saldo ?? 0;
+        const pt = rep.annualSeries.find((p) => p.ano === ano);
+        if (pt) row[rep.id] = pt.empregos;
       });
       return row;
     });
@@ -99,15 +114,15 @@ export default function ComparePage({
       trackEvent("open_compare", selectedReports.map((r) => r.id).join(","));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard may be unavailable in restricted contexts
+      // Clipboard may be unavailable
     }
   }
 
-  const maxEstablishments = Math.max(...selectedReports.map((r) => r.establishments));
-  const maxPerThousand = Math.max(...selectedReports.map((r) => r.perThousand));
-  const maxBalance = Math.max(...selectedReports.map((r) => r.balance12m));
-  const maxSalary = Math.max(...selectedReports.map((r) => r.averageSalary));
-  const maxCaged = Math.max(...selectedReports.map((r) => r.cagedBalance12m));
+  const maxEstablishments = maxNonNull(selectedReports.map((r) => r.establishments));
+  const maxPerThousand = maxNonNull(selectedReports.map((r) => r.perThousand));
+  const maxBalance = maxNonNull(selectedReports.map((r) => r.balanceYoY));
+  const maxSalary = maxNonNull(selectedReports.map((r) => r.averageSalary));
+  const maxJobsYoY = maxNonNull(selectedReports.map((r) => r.jobsBalanceYoY));
 
   return (
     <main className="report-page">
@@ -140,10 +155,10 @@ export default function ComparePage({
       <article className="report-content">
         <div className="report-hero">
           <div>
-            <span className="eyebrow">COMPARADOR DE MERCADOS</span>
+            <span className="eyebrow">COMPARADOR DE MERCADOS · DADOS OFICIAIS IBGE</span>
             <h1>Análise lado a lado</h1>
             <p>
-              Compare até 3 combinações de município e setor da amostra piloto para priorizar expansão ou atendimento.
+              Compare até 3 combinações de município e classe CNAE da Paraíba para priorizar expansão ou atendimento.
             </p>
           </div>
           {selectedReports.length < 3 && (
@@ -172,7 +187,9 @@ export default function ComparePage({
             <div className="compare-header-card" key={report.id}>
               <div className="compare-card-top">
                 <span className="series-dot" style={{ background: SERIES_COLORS[index] }} />
-                <span className="sample-badge">AMOSTRA</span>
+                <span className={report.suppressed ? "suppressed-badge" : "official-badge"}>
+                  {report.suppressed ? `SIGILO < ${MIN_STATISTICAL_CELL}` : "IBGE OFICIAL"}
+                </span>
                 {selectedReports.length > 2 && (
                   <button
                     className="icon-btn"
@@ -185,7 +202,9 @@ export default function ComparePage({
               </div>
               <small>{report.city}, {report.state}</small>
               <h3>{report.sector}</h3>
-              <p className="muted-meta">{report.cnae} · Pop. {formatNumber(report.population)}</p>
+              <p className="muted-meta">
+                {report.cnae} · Pop. {formatNumber(report.population)} ({report.populationYear})
+              </p>
               <button className="inline-link" onClick={() => onOpenReport(report)}>
                 Abrir relatório completo <ArrowUpRight size={14} />
               </button>
@@ -197,7 +216,7 @@ export default function ComparePage({
           <table className="compare-table">
             <thead>
               <tr>
-                <th>Indicador</th>
+                <th>Indicador (IBGE CEMPRE 2024)</th>
                 {selectedReports.map((report) => (
                   <th key={report.id}>
                     {report.city} · {report.sector}
@@ -207,54 +226,87 @@ export default function ComparePage({
             </thead>
             <tbody>
               <tr>
-                <td>Estabelecimentos ativos</td>
+                <td>Unidades locais ativas</td>
                 {selectedReports.map((r) => (
-                  <td key={r.id} className={r.establishments === maxEstablishments ? "cell-leader" : ""}>
-                    {formatNumber(r.establishments)}
+                  <td
+                    key={r.id}
+                    className={
+                      r.establishments !== null && r.establishments === maxEstablishments
+                        ? "cell-leader"
+                        : ""
+                    }
+                  >
+                    {r.suppressed || r.establishments === null
+                      ? `< ${MIN_STATISTICAL_CELL} (sigilo)`
+                      : formatNumber(r.establishments)}
                   </td>
                 ))}
               </tr>
               <tr>
                 <td>Densidade (por mil hab.)</td>
                 {selectedReports.map((r) => (
-                  <td key={r.id} className={r.perThousand === maxPerThousand ? "cell-leader" : ""}>
-                    {formatDecimal(r.perThousand)}
+                  <td
+                    key={r.id}
+                    className={
+                      r.perThousand !== null && r.perThousand === maxPerThousand
+                        ? "cell-leader"
+                        : ""
+                    }
+                  >
+                    {r.suppressed || r.perThousand === null ? "Suprimido" : formatDecimal(r.perThousand)}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td>Saldo de CNPJs (12 meses)</td>
+                <td>Variação de unidades (2023→2024)</td>
                 {selectedReports.map((r) => (
                   <td
                     key={r.id}
-                    className={`${r.balance12m >= 0 ? "positive" : "negative"} ${r.balance12m === maxBalance ? "cell-leader" : ""}`}
+                    className={`${
+                      r.balanceYoY === null ? "" : r.balanceYoY >= 0 ? "positive" : "negative"
+                    } ${r.balanceYoY !== null && r.balanceYoY === maxBalance ? "cell-leader" : ""}`}
                   >
-                    {formatSigned(r.balance12m)} ({formatNumber(r.openings12m)} abert. / {formatNumber(r.closings12m)} baixas)
+                    {r.suppressed || r.balanceYoY === null
+                      ? "Suprimido"
+                      : `${formatSigned(r.balanceYoY)} unid.`}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td>Empregos formais (RAIS)</td>
+                <td>Empregos assalariados</td>
                 {selectedReports.map((r) => (
-                  <td key={r.id}>{formatNumber(r.formalJobs)}</td>
-                ))}
-              </tr>
-              <tr>
-                <td>Salário médio formal</td>
-                {selectedReports.map((r) => (
-                  <td key={r.id} className={r.averageSalary === maxSalary ? "cell-leader" : ""}>
-                    {formatCurrency(r.averageSalary)}
+                  <td key={r.id}>
+                    {r.suppressed || r.formalJobs === null ? "Suprimido" : formatNumber(r.formalJobs)}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td>Saldo Novo CAGED (12 meses)</td>
+                <td>Variação de empregos (2023→2024)</td>
                 {selectedReports.map((r) => (
                   <td
                     key={r.id}
-                    className={`${r.cagedBalance12m >= 0 ? "positive" : "negative"} ${r.cagedBalance12m === maxCaged ? "cell-leader" : ""}`}
+                    className={`${
+                      r.jobsBalanceYoY === null ? "" : r.jobsBalanceYoY >= 0 ? "positive" : "negative"
+                    } ${r.jobsBalanceYoY !== null && r.jobsBalanceYoY === maxJobsYoY ? "cell-leader" : ""}`}
                   >
-                    {formatSigned(r.cagedBalance12m)} vagas
+                    {r.suppressed || r.jobsBalanceYoY === null
+                      ? "Suprimido"
+                      : `${formatSigned(r.jobsBalanceYoY)} vagas`}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <td>Salário médio mensal estimado</td>
+                {selectedReports.map((r) => (
+                  <td
+                    key={r.id}
+                    className={
+                      r.averageSalary !== null && r.averageSalary === maxSalary ? "cell-leader" : ""
+                    }
+                  >
+                    {r.suppressed || r.averageSalary === null
+                      ? "Suprimido"
+                      : formatCurrency(r.averageSalary)}
                   </td>
                 ))}
               </tr>
@@ -266,18 +318,17 @@ export default function ComparePage({
           <div className="chart-card">
             <div className="chart-header">
               <div>
-                <span>EMPREGO FORMAL</span>
-                <h3>Saldo mensal do Novo CAGED (comparativo)</h3>
+                <span>EMPREGO ASSALARIADO (IBGE CEMPRE)</span>
+                <h3>Evolução anual de vínculos (2022–2024)</h3>
               </div>
             </div>
             <div className="chart">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={cagedOverlayData}>
+                <LineChart data={jobsOverlayData}>
                   <CartesianGrid stroke="#e6ebe8" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="mes" axisLine={false} tickLine={false} fontSize={11} />
+                  <XAxis dataKey="ano" axisLine={false} tickLine={false} fontSize={12} />
                   <YAxis axisLine={false} tickLine={false} fontSize={11} />
-                  <ReferenceLine y={0} stroke="#b6c2bd" />
-                  <Tooltip />
+                  <Tooltip formatter={(value) => formatNumber(Number(value))} />
                   <Legend />
                   {selectedReports.map((rep, index) => (
                     <Line
@@ -287,7 +338,8 @@ export default function ComparePage({
                       name={`${rep.city} · ${rep.sector}`}
                       stroke={SERIES_COLORS[index]}
                       strokeWidth={2.5}
-                      dot={{ r: 3 }}
+                      dot={{ r: 4 }}
+                      connectNulls={false}
                     />
                   ))}
                 </LineChart>
@@ -298,7 +350,7 @@ export default function ComparePage({
           <div className="chart-card">
             <div className="chart-header">
               <div>
-                <span>REMUNERAÇÃO</span>
+                <span>REMUNERAÇÃO ESTIMADA</span>
                 <h3>Salário médio formal (R$)</h3>
               </div>
             </div>
