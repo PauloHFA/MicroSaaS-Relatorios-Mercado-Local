@@ -1,6 +1,6 @@
 import type { ReportFacts } from "../data/reports";
 import { isReportSuppressed } from "../data/reportEngine";
-import { getApiBaseUrl } from "./api";
+import { buildApiUrl, isBackendConfigured } from "./api";
 
 export type PlanTier = "free" | "assinatura" | "marca-branca" | "api";
 export type CheckoutPlan = "avulso" | "assinatura" | "marca-branca" | "api";
@@ -119,12 +119,11 @@ export async function completeCheckout(params: {
   reportId?: string;
   currentAccount: AccountState;
 }): Promise<{ account: AccountState; mode: "stripe" | "api-sandbox" | "local-sandbox"; checkoutUrl?: string }> {
-  const apiBase = getApiBaseUrl();
   const normalizedEmail = params.email.trim().toLowerCase();
 
-  if (apiBase) {
+  if (isBackendConfigured()) {
     try {
-      const createRes = await fetch(`${apiBase}/api/checkout`, {
+      const createRes = await fetch(buildApiUrl("/api/checkout"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -149,7 +148,7 @@ export async function completeCheckout(params: {
           };
         }
 
-        const confirmRes = await fetch(`${apiBase}/api/checkout/${order.orderId}/confirm`, {
+        const confirmRes = await fetch(buildApiUrl(`/api/checkout/${order.orderId}/confirm`), {
           method: "POST",
         });
         if (confirmRes.ok) {
@@ -192,11 +191,10 @@ export async function addTrendAlert(
   emailOverride?: string,
 ): Promise<AccountState> {
   const email = (emailOverride || account.email || "assinante@demonstracao.local").trim().toLowerCase();
-  const apiBase = getApiBaseUrl();
 
-  if (apiBase) {
+  if (isBackendConfigured()) {
     try {
-      const res = await fetch(`${apiBase}/api/alerts`, {
+      const res = await fetch(buildApiUrl("/api/alerts"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, reportId: report.id }),
@@ -239,10 +237,9 @@ export async function removeTrendAlert(
   account: AccountState,
   alertId: string,
 ): Promise<AccountState> {
-  const apiBase = getApiBaseUrl();
-  if (apiBase) {
+  if (isBackendConfigured()) {
     try {
-      await fetch(`${apiBase}/api/alerts/${encodeURIComponent(alertId)}`, { method: "DELETE" });
+      await fetch(buildApiUrl(`/api/alerts/${encodeURIComponent(alertId)}`), { method: "DELETE" });
     } catch {
       // Ignore network error and remove locally
     }

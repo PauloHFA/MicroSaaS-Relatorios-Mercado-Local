@@ -26,7 +26,17 @@ Plataforma micro-SaaS completa de relatórios de inteligência econômica local 
 4. **Frontend React + Vite (`src/`)**
    - Catálogo com busca sem acentos, filtros de tendência/sigilo, ordenação, **comparador lado a lado (`/comparar`)**, **modo marca branca com upload de logo e exportação PDF**, painel de conta/alertas e integração progressiva à API FastAPI.
 
-## Como executar localmente
+## Executar com Docker Compose (Frontend + Backend integrados)
+
+```powershell
+docker compose up --build
+```
+
+- Aplicação web (Nginx + proxy `/api/`): `http://localhost:8080`
+- Documentação interativa da API (Swagger/OpenAPI): `http://localhost:8000/docs`
+- Variáveis configuráveis: consulte [.env.example](.env.example).
+
+## Como executar localmente (sem Docker)
 
 ### 1. Atualizar dados oficiais do IBGE (DuckDB + Parquet)
 

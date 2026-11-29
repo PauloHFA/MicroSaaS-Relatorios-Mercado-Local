@@ -1,0 +1,15 @@
+.git/
+.github/
+node_modules/
+dist/
+coverage/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.env
+.env.local
+pipeline/data/raw/
+pipeline/data/warehouse/
+backend/data/
+*.pdf

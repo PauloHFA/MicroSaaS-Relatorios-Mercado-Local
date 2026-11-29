@@ -1,4 +1,4 @@
-import { getApiBaseUrl } from "./api";
+import { buildApiUrl, isBackendConfigured } from "./api";
 
 export type LeadPlan = "avulso" | "assinatura" | "marca-branca" | "api";
 
@@ -49,16 +49,15 @@ export function trackEvent(type: AnalyticsEvent["type"], label: string): void {
 }
 
 export async function submitLeadRequest(input: LeadRequestInput): Promise<LeadRequest> {
-  const apiBase = getApiBaseUrl();
   const webhookUrl = import.meta.env.VITE_LEADS_WEBHOOK_URL as string | undefined;
 
   let deliveryMode: "api" | "webhook" | "local" = "local";
   let serverId: string | null = null;
   let serverCreatedAt: string | null = null;
 
-  if (apiBase) {
+  if (isBackendConfigured()) {
     try {
-      const response = await fetch(`${apiBase}/api/leads`, {
+      const response = await fetch(buildApiUrl("/api/leads"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(input),
