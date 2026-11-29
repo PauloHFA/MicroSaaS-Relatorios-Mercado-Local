@@ -11,9 +11,11 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { LeadPlan } from "../lib/leads";
+import type { CheckoutPlan } from "../lib/entitlements";
 import { fetchApiMetrics, isBackendConfigured, type ApiMetrics } from "../lib/api";
 
 type CommercialSectionProps = {
+  onCheckoutPlan: (plan: CheckoutPlan) => void;
   onSelectPlan: (plan: LeadPlan) => void;
 };
 
@@ -130,7 +132,7 @@ export function HowItWorksSection() {
   );
 }
 
-export function AccountantsSection({ onSelectPlan }: CommercialSectionProps) {
+export function AccountantsSection({ onCheckoutPlan, onSelectPlan }: CommercialSectionProps) {
   return (
     <section className="commercial-section" id="para-contadores">
       <div className="section-container">
@@ -174,48 +176,51 @@ export function AccountantsSection({ onSelectPlan }: CommercialSectionProps) {
           <article className="plan-card">
             <span className="plan-tag">DECISÃO PONTUAL</span>
             <h3>Relatório Avulso</h3>
+            <div className="plan-price"><strong>R$ 49</strong><span>/ relatório</span></div>
             <p className="plan-desc">
               Ideal para empreendedores ou consultores avaliando um município e setor específico.
             </p>
             <ul>
               <li><Check size={15} /> Relatório completo sob demanda (Web + PDF)</li>
-              <li><Check size={15} /> 6+ indicadores com benchmark estadual</li>
+              <li><Check size={15} /> Exportação CSV (Excel) e JSON de fatos</li>
               <li><Check size={15} /> Auditoria numérica e fontes datadas</li>
             </ul>
             <button className="button button-outline" onClick={() => onSelectPlan("avulso")}>
-              Solicitar relatório avulso
+              Solicitar para minha cidade
             </button>
           </article>
 
           <article className="plan-card plan-featured">
             <span className="plan-tag">MELHOR RETORNO PARA ESCRITÓRIOS</span>
             <h3>Marca Branca para Contadores</h3>
+            <div className="plan-price"><strong>R$ 299</strong><span>/ mês</span></div>
             <p className="plan-desc">
               Personalize relatórios com seu logotipo e cores para entregar análises de mercado aos seus clientes.
             </p>
             <ul>
               <li><Check size={15} /> Cabeçalho, logo e rodapé com a marca do escritório</li>
-              <li><Check size={15} /> Pacote mensal de relatórios por cidade e CNAE</li>
+              <li><Check size={15} /> Acesso completo a todos os relatórios e CSV/JSON</li>
               <li><Check size={15} /> Comparador entre municípios e PDF pronto para envio</li>
             </ul>
-            <button className="button button-accent" onClick={() => onSelectPlan("marca-branca")}>
-              Testar marca branca
+            <button className="button button-accent" onClick={() => onCheckoutPlan("marca-branca")}>
+              Ativar Marca Branca
             </button>
           </article>
 
           <article className="plan-card">
             <span className="plan-tag">MONITORAMENTO CONTÍNUO</span>
             <h3>Assinatura + Alertas</h3>
+            <div className="plan-price"><strong>R$ 149</strong><span>/ mês</span></div>
             <p className="plan-desc">
               Para redes de franquias e equipes de expansão que acompanham múltiplas praças.
             </p>
             <ul>
-              <li><Check size={15} /> Atualização mensal quando sai o Novo CAGED</li>
+              <li><Check size={15} /> Acesso completo ao catálogo oficial</li>
               <li><Check size={15} /> Alertas de mudança de tendência por cidade/setor</li>
-              <li><Check size={15} /> Opção de exportação em planilha ou API</li>
+              <li><Check size={15} /> Opção de upgrade para API B2B (R$ 490/mês)</li>
             </ul>
-            <button className="button button-dark" onClick={() => onSelectPlan("assinatura")}>
-              Solicitar assinatura
+            <button className="button button-dark" onClick={() => onCheckoutPlan("assinatura")}>
+              Ativar Assinatura
             </button>
           </article>
         </div>

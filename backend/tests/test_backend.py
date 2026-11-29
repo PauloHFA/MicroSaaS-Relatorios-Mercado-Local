@@ -189,3 +189,93 @@ def test_async_job_queue_and_leads_persistence(tmp_path: Path) -> None:
     leads = client.get("/api/leads").json()
     assert leads["count"] == 1
     assert leads["leads"][0]["plan"] == "marca-branca"
+
+
+def test_checkout_entitlements_and_single_report_unlock(tmp_path: Path) -> None:
+    client = TestClient(create_app(settings=_make_settings(tmp_path)))
+
+    plans = client.get("/api/plans").json()["plans"]
+    assert len(plans) == 4
+
+    # Compra avulsa de 1 relatório
+    order = client.post(
+        "/api/checkout",
+        json={
+            "email": "cliente@empresa.com",
+            "name": "João Empreendedor",
+            "plan": "avulso",
+            "reportId": "joao-pessoa-academias",
+        },
+    )
+    assert order.status_code == 201
+    order_id = order.json()["orderId"]
+
+    confirmed = client.post(f"/api/checkout/{order_id}/confirm")
+    assert confirmed.status_code == 200
+    ent = confirmed.json()["entitlements"]
+    assert "joao-pessoa-academias" in ent["unlockedReportIds"]
+    assert ent["hasFullCatalogAccess"] is False
+
+    # Upgrade para Marca Branca libera catálogo completo e emite chave API
+    sub_order = client.post(
+        "/api/checkout",
+        json={
+            "email": "cliente@empresa.com",
+            "plan": "marca-branca",
+            "company": "Contabilidade Alfa",
+        },
+    )
+    assert sub_order.status_code == 201
+    sub_confirmed = client.post(f"/api/checkout/{sub_order.json()['orderId']}/confirm").json()
+    assert sub_confirmed["entitlements"]["planTier"] == "marca-branca"
+    assert sub_confirmed["entitlements"]["hasFullCatalogAccess"] is True
+    assert sub_confirmed["entitlements"]["hasWhiteLabel"] is True
+    assert sub_confirmed["entitlements"]["apiKeyPreview"].startswith("ml_live_")
+
+
+def test_trend_alerts_and_csv_html_exports_respect_statistical_disclosure(tmp_path: Path) -> None:
+    app = create_app(settings=_make_settings(tmp_path))
+    client = TestClient(app)
+
+    # Criar e listar alerta de tendência
+    created = client.post(
+        "/api/alerts",
+        json={"email": "franquia@rede.com", "reportId": "campina-grande-padarias"},
+    )
+    assert created.status_code == 201
+    alert_id = created.json()["alertId"]
+    assert client.get("/api/alerts?email=franquia@rede.com").json()["count"] == 1
+
+    # Avaliação sem mudança retorna 0 disparados; simulando mudança na linha de base dispara alerta
+    assert client.post("/api/alerts/evaluate").json()["triggeredCount"] == 0
+    app.state.storage.create_alert(
+        email="franquia@rede.com",
+        report_id="campina-grande-padarias",
+        city="Campina Grande",
+        sector="Padarias",
+        baseline_sign="negative",
+    )
+    eval_res = client.post("/api/alerts/evaluate").json()
+    assert eval_res["triggeredCount"] == 1
+    assert "mudou de tendência" in eval_res["triggered"][0]["message"]
+
+    # Remoção de alerta
+    assert client.delete(f"/api/alerts/{alert_id}").status_code == 200
+
+    # Exportação CSV normal + suprimida (< 5)
+    csv_ok = client.get("/api/reports/campina-grande-padarias/export?format=csv")
+    assert csv_ok.status_code == 200
+    assert csv_ok.text.startswith("\ufeff")
+    assert "Campina Grande - PB" in csv_ok.text
+
+    csv_sup = client.get("/api/reports/cabaceiras-padarias/export?format=csv")
+    assert csv_sup.status_code == 200
+    assert "< 5 (suprimido)" in csv_sup.text
+
+    # Documento HTML editorial com marca branca
+    html_res = client.get(
+        "/api/reports/campina-grande-padarias/editorial-html?officeName=Escritorio%20Teste&accentColor=%231d3557"
+    )
+    assert html_res.status_code == 200
+    assert "Escritorio Teste" in html_res.text
+    assert "Fontes oficiais" in html_res.text

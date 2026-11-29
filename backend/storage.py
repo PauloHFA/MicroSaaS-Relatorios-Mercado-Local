@@ -96,6 +96,49 @@ class BackendStorage:
                     notes TEXT NOT NULL,
                     created_at TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS accounts (
+                    email TEXT PRIMARY KEY,
+                    name TEXT NOT NULL DEFAULT '',
+                    company TEXT NOT NULL DEFAULT '',
+                    plan_tier TEXT NOT NULL DEFAULT 'free',
+                    api_key TEXT,
+                    active INTEGER NOT NULL DEFAULT 1,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS orders (
+                    order_id TEXT PRIMARY KEY,
+                    email TEXT NOT NULL,
+                    plan TEXT NOT NULL,
+                    report_id TEXT,
+                    amount_brl REAL NOT NULL,
+                    status TEXT NOT NULL,
+                    provider TEXT NOT NULL,
+                    checkout_url TEXT,
+                    created_at TEXT NOT NULL,
+                    paid_at TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS report_unlocks (
+                    email TEXT NOT NULL,
+                    report_id TEXT NOT NULL,
+                    order_id TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    PRIMARY KEY (email, report_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS trend_alerts (
+                    alert_id TEXT PRIMARY KEY,
+                    email TEXT NOT NULL,
+                    report_id TEXT NOT NULL,
+                    city TEXT NOT NULL,
+                    sector TEXT NOT NULL,
+                    baseline_sign TEXT NOT NULL,
+                    active INTEGER NOT NULL DEFAULT 1,
+                    created_at TEXT NOT NULL
+                );
                 """
             )
 
@@ -398,3 +441,205 @@ class BackendStorage:
             }
             for r in rows
         ]
+
+    # --- Accounts, Orders & Entitlements (Fase 4) ---
+    def upsert_account(
+        self,
+        email: str,
+        name: str = "",
+        company: str = "",
+        plan_tier: str | None = None,
+        api_key: str | None = None,
+    ) -> dict[str, Any]:
+        normalized_email = email.strip().lower()
+        now = _utc_now()
+        with self._connect() as con:
+            existing = con.execute(
+                "SELECT * FROM accounts WHERE email = ?", (normalized_email,)
+            ).fetchone()
+            if existing:
+                next_plan = plan_tier if plan_tier is not None else existing["plan_tier"]
+                next_key = api_key if api_key is not None else existing["api_key"]
+                next_name = name or existing["name"]
+                next_company = company or existing["company"]
+                con.execute(
+                    """
+                    UPDATE accounts
+                    SET name = ?, company = ?, plan_tier = ?, api_key = ?, updated_at = ?
+                    WHERE email = ?
+                    """,
+                    (next_name, next_company, next_plan, next_key, now, normalized_email),
+                )
+            else:
+                con.execute(
+                    """
+                    INSERT INTO accounts (email, name, company, plan_tier, api_key, active, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, 1, ?, ?)
+                    """,
+                    (normalized_email, name, company, plan_tier or "free", api_key, now, now),
+                )
+        return self.get_account_entitlements(normalized_email)
+
+    def create_order(
+        self,
+        email: str,
+        plan: str,
+        amount_brl: float,
+        provider: str,
+        report_id: str | None = None,
+        checkout_url: str | None = None,
+    ) -> dict[str, Any]:
+        order_id = f"ord-{uuid.uuid4().hex[:10]}"
+        now = _utc_now()
+        normalized_email = email.strip().lower()
+        with self._connect() as con:
+            con.execute(
+                """
+                INSERT INTO orders (
+                    order_id, email, plan, report_id, amount_brl, status,
+                    provider, checkout_url, created_at, paid_at
+                ) VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, NULL)
+                """,
+                (order_id, normalized_email, plan, report_id, amount_brl, provider, checkout_url, now),
+            )
+        return self.get_order(order_id)  # type: ignore[return-value]
+
+    def get_order(self, order_id: str) -> dict[str, Any] | None:
+        with self._connect() as con:
+            row = con.execute("SELECT * FROM orders WHERE order_id = ?", (order_id,)).fetchone()
+        if not row:
+            return None
+        return {
+            "orderId": row["order_id"],
+            "email": row["email"],
+            "plan": row["plan"],
+            "reportId": row["report_id"],
+            "amountBrl": float(row["amount_brl"]),
+            "status": row["status"],
+            "provider": row["provider"],
+            "checkoutUrl": row["checkout_url"],
+            "createdAt": row["created_at"],
+            "paidAt": row["paid_at"],
+        }
+
+    def mark_order_paid(self, order_id: str) -> dict[str, Any] | None:
+        now = _utc_now()
+        with self._connect() as con:
+            con.execute(
+                "UPDATE orders SET status = 'paid', paid_at = ? WHERE order_id = ?",
+                (now, order_id),
+            )
+        return self.get_order(order_id)
+
+    def unlock_report(self, email: str, report_id: str, order_id: str) -> None:
+        normalized_email = email.strip().lower()
+        now = _utc_now()
+        with self._connect() as con:
+            con.execute(
+                """
+                INSERT OR IGNORE INTO report_unlocks (email, report_id, order_id, created_at)
+                VALUES (?, ?, ?, ?)
+                """,
+                (normalized_email, report_id, order_id, now),
+            )
+
+    def get_account_entitlements(self, email: str) -> dict[str, Any]:
+        normalized_email = email.strip().lower()
+        with self._connect() as con:
+            acc = con.execute(
+                "SELECT * FROM accounts WHERE email = ?", (normalized_email,)
+            ).fetchone()
+            unlocks = con.execute(
+                "SELECT report_id FROM report_unlocks WHERE email = ? ORDER BY created_at DESC",
+                (normalized_email,),
+            ).fetchall()
+            alerts = con.execute(
+                "SELECT * FROM trend_alerts WHERE email = ? AND active = 1 ORDER BY created_at DESC",
+                (normalized_email,),
+            ).fetchall()
+
+        plan_tier = acc["plan_tier"] if acc else "free"
+        raw_key = acc["api_key"] if acc else None
+        masked_key = f"{raw_key[:10]}...{raw_key[-4:]}" if raw_key and len(raw_key) > 14 else raw_key
+
+        return {
+            "email": normalized_email,
+            "name": acc["name"] if acc else "",
+            "company": acc["company"] if acc else "",
+            "planTier": plan_tier,
+            "hasFullCatalogAccess": plan_tier in {"assinatura", "marca-branca", "api"},
+            "hasWhiteLabel": plan_tier in {"marca-branca", "api"},
+            "hasApiAccess": plan_tier == "api",
+            "apiKeyPreview": masked_key,
+            "unlockedReportIds": [row["report_id"] for row in unlocks],
+            "alerts": [
+                {
+                    "alertId": row["alert_id"],
+                    "email": row["email"],
+                    "reportId": row["report_id"],
+                    "city": row["city"],
+                    "sector": row["sector"],
+                    "baselineSign": row["baseline_sign"],
+                    "createdAt": row["created_at"],
+                }
+                for row in alerts
+            ],
+        }
+
+    # --- Trend Alerts (Fase 4) ---
+    def create_alert(
+        self, email: str, report_id: str, city: str, sector: str, baseline_sign: str
+    ) -> dict[str, Any]:
+        alert_id = f"alt-{uuid.uuid4().hex[:8]}"
+        now = _utc_now()
+        normalized_email = email.strip().lower()
+        with self._connect() as con:
+            con.execute(
+                """
+                INSERT INTO trend_alerts (alert_id, email, report_id, city, sector, baseline_sign, active, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, 1, ?)
+                """,
+                (alert_id, normalized_email, report_id, city, sector, baseline_sign, now),
+            )
+        return {
+            "alertId": alert_id,
+            "email": normalized_email,
+            "reportId": report_id,
+            "city": city,
+            "sector": sector,
+            "baselineSign": baseline_sign,
+            "createdAt": now,
+        }
+
+    def list_alerts(self, email: str | None = None) -> list[dict[str, Any]]:
+        with self._connect() as con:
+            if email:
+                rows = con.execute(
+                    "SELECT * FROM trend_alerts WHERE email = ? AND active = 1 ORDER BY created_at DESC",
+                    (email.strip().lower(),),
+                ).fetchall()
+            else:
+                rows = con.execute(
+                    "SELECT * FROM trend_alerts WHERE active = 1 ORDER BY created_at DESC"
+                ).fetchall()
+        return [
+            {
+                "alertId": row["alert_id"],
+                "email": row["email"],
+                "reportId": row["report_id"],
+                "city": row["city"],
+                "sector": row["sector"],
+                "baselineSign": row["baseline_sign"],
+                "createdAt": row["created_at"],
+            }
+            for row in rows
+        ]
+
+    def delete_alert(self, alert_id: str) -> bool:
+        with self._connect() as con:
+            cur = con.execute(
+                "UPDATE trend_alerts SET active = 0 WHERE alert_id = ? AND active = 1",
+                (alert_id,),
+            )
+        return cur.rowcount > 0
+

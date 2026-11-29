@@ -25,6 +25,8 @@ class Settings:
     max_correction_attempts: int = 3
     input_cost_per_1m_usd: float = 0.15
     output_cost_per_1m_usd: float = 0.60
+    stripe_secret_key: str = ""
+    public_app_url: str = "http://localhost:5173"
     allowed_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173")
 
 
@@ -47,5 +49,7 @@ def load_settings() -> Settings:
         max_correction_attempts=max(1, int(os.getenv("MAX_CORRECTION_ATTEMPTS", "3"))),
         input_cost_per_1m_usd=float(os.getenv("INPUT_COST_PER_1M_USD", "0.15")),
         output_cost_per_1m_usd=float(os.getenv("OUTPUT_COST_PER_1M_USD", "0.60")),
+        stripe_secret_key=os.getenv("STRIPE_SECRET_KEY", "").strip(),
+        public_app_url=os.getenv("PUBLIC_APP_URL", "http://localhost:5173").rstrip("/"),
         allowed_origins=origins,
     )

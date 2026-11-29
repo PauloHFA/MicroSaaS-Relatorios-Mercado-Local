@@ -9,9 +9,11 @@ import {
   Lock,
   MapPin,
   Search,
+  UserCheck,
   X,
 } from "lucide-react";
 import {
+  findReportById,
   findReportBySlug,
   pipelineMeta,
   reports,
@@ -26,7 +28,17 @@ import {
 } from "./data/reportEngine";
 import { buildComparePath, buildReportPath, useRoute } from "./lib/router";
 import type { LeadPlan } from "./lib/leads";
+import {
+  addTrendAlert,
+  isFreeShowcase,
+  loadAccountState,
+  removeTrendAlert,
+  type AccountState,
+  type CheckoutPlan,
+} from "./lib/entitlements";
 import { RequestModal } from "./components/RequestModal";
+import { CheckoutModal } from "./components/CheckoutModal";
+import { AccountModal } from "./components/AccountModal";
 import { AccountantsSection, HowItWorksSection } from "./components/CatalogSections";
 
 const ReportPage = lazy(() => import("./components/ReportPage"));
@@ -39,6 +51,12 @@ type ModalContext = {
   city?: string;
   sector?: string;
   plan?: LeadPlan;
+};
+
+type CheckoutContext = {
+  plan: CheckoutPlan;
+  reportId?: string;
+  reportTitle?: string;
 };
 
 const states = ["Paraíba"];
@@ -54,6 +72,9 @@ function App() {
   const [sortBy, setSortBy] = useState<SortOption>("default");
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [modalContext, setModalContext] = useState<ModalContext | null>(null);
+  const [account, setAccount] = useState<AccountState>(loadAccountState);
+  const [checkoutContext, setCheckoutContext] = useState<CheckoutContext | null>(null);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
 
   const cities = useMemo(
     () => ["Todas as cidades", ...new Set(reports.map((report) => report.city))],
@@ -142,6 +163,17 @@ function App() {
     setModalContext(ctx);
   }
 
+  async function handleToggleAlert(report: ReportFacts) {
+    const existing = account.alerts.find((item) => item.reportId === report.id);
+    if (existing) {
+      const next = await removeTrendAlert(account, existing.alertId);
+      setAccount(next);
+    } else {
+      const next = await addTrendAlert(account, report);
+      setAccount(next);
+    }
+  }
+
   const compareSelection = compareIds
     .map((id) => reports.find((r) => r.id === id))
     .filter((item): item is ReportFacts => Boolean(item));
@@ -153,9 +185,18 @@ function App() {
       <Suspense fallback={<div className="route-loading">Carregando relatório e gráficos...</div>}>
         <ReportPage
           report={selectedReport}
+          account={account}
           onBack={() => navigate("/")}
           onCompare={openCompareWith}
           onRequest={(reqCity, reqSector) => openModal({ city: reqCity, sector: reqSector })}
+          onOpenCheckout={(plan, rep) =>
+            setCheckoutContext({
+              plan,
+              reportId: rep.id,
+              reportTitle: `${rep.sector} em ${rep.city}`,
+            })
+          }
+          onToggleAlert={handleToggleAlert}
         />
       </Suspense>
     ) : (
@@ -216,9 +257,24 @@ function App() {
             <button onClick={() => scrollToSection("para-contadores")}>Para contadores</button>
             <button onClick={() => navigate(buildComparePath(compareIds))}>Comparar</button>
           </nav>
-          <button className="button button-dark" onClick={() => openModal()}>
-            Solicitar relatório
-          </button>
+          <div className="topbar-actions">
+            <button
+              className={`button button-outline hide-sm ${account.planTier !== "free" ? "button-active-pill" : ""}`}
+              onClick={() => setAccountModalOpen(true)}
+            >
+              <UserCheck size={15} />
+              <span>
+                {account.planTier === "free"
+                  ? account.alerts.length > 0
+                    ? `Conta (${account.alerts.length})`
+                    : "Minha conta"
+                  : `Plano ${account.planTier}`}
+              </span>
+            </button>
+            <button className="button button-dark" onClick={() => openModal()}>
+              Solicitar relatório
+            </button>
+          </div>
         </header>
 
         <section className="hero">
@@ -360,15 +416,20 @@ function App() {
                 return (
                   <article className="report-card" key={report.id}>
                     <div className="card-top">
-                      {report.suppressed ? (
-                        <span className="suppressed-badge">
-                          <Lock size={11} /> SIGILO &lt; {MIN_STATISTICAL_CELL}
-                        </span>
-                      ) : (
-                        <span className="official-badge">
-                          <Database size={11} /> IBGE OFICIAL
-                        </span>
-                      )}
+                      <div className="badge-pair">
+                        {report.suppressed ? (
+                          <span className="suppressed-badge">
+                            <Lock size={11} /> SIGILO &lt; {MIN_STATISTICAL_CELL}
+                          </span>
+                        ) : (
+                          <span className="official-badge">
+                            <Database size={11} /> IBGE OFICIAL
+                          </span>
+                        )}
+                        {isFreeShowcase(report.id) && (
+                          <span className="free-tag">GRÁTIS</span>
+                        )}
+                      </div>
                       <button
                         type="button"
                         className={`compare-toggle ${isSelectedForCompare ? "selected" : ""}`}
@@ -449,7 +510,10 @@ function App() {
         </section>
 
         <HowItWorksSection />
-        <AccountantsSection onSelectPlan={(plan) => openModal({ plan })} />
+        <AccountantsSection
+          onCheckoutPlan={(plan) => setCheckoutContext({ plan })}
+          onSelectPlan={(plan) => openModal({ plan })}
+        />
 
         <footer className="site-footer">
           <div className="section-container footer-inner">
@@ -510,6 +574,32 @@ function App() {
           initialSector={modalContext.sector}
           initialPlan={modalContext.plan}
           onClose={() => setModalContext(null)}
+        />
+      )}
+      {checkoutContext && (
+        <CheckoutModal
+          account={account}
+          initialPlan={checkoutContext.plan}
+          reportId={checkoutContext.reportId}
+          reportTitle={checkoutContext.reportTitle}
+          onSuccess={(nextAccount) => setAccount(nextAccount)}
+          onClose={() => setCheckoutContext(null)}
+        />
+      )}
+      {accountModalOpen && (
+        <AccountModal
+          account={account}
+          onRemoveAlert={async (alertId) => {
+            const next = await removeTrendAlert(account, alertId);
+            setAccount(next);
+          }}
+          onOpenReportById={(reportId) => {
+            const target = findReportById(reportId);
+            if (target) openReport(target);
+          }}
+          onUpgrade={(plan) => setCheckoutContext({ plan })}
+          onResetAccount={(empty) => setAccount(empty)}
+          onClose={() => setAccountModalOpen(false)}
         />
       )}
     </>

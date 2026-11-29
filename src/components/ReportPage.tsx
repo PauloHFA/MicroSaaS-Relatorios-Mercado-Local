@@ -11,12 +11,16 @@ import {
 import {
   AlertTriangle,
   ArrowLeft,
+  Bell,
+  BellRing,
   Check,
   ChevronDown,
   ChevronUp,
   Copy,
   Database,
   Download,
+  FileJson,
+  FileSpreadsheet,
   GitCompareArrows,
   LineChart,
   Lock,
@@ -25,6 +29,7 @@ import {
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
+  Unlock,
   Upload,
   X,
 } from "lucide-react";
@@ -43,6 +48,13 @@ import {
   isBackendConfigured,
   type ApiNarrativeResult,
 } from "../lib/api";
+import {
+  hasFullReportAccess,
+  isFreeShowcase,
+  type AccountState,
+  type CheckoutPlan,
+} from "../lib/entitlements";
+import { downloadReportCsv, downloadReportJson } from "../lib/export";
 import { trackEvent } from "../lib/leads";
 
 type WhiteLabelConfig = {
@@ -82,16 +94,22 @@ function loadWhiteLabel(): WhiteLabelConfig {
 
 type ReportPageProps = {
   report: ReportFacts;
+  account: AccountState;
   onBack: () => void;
   onCompare: (report: ReportFacts) => void;
   onRequest: (city: string, sector: string) => void;
+  onOpenCheckout: (plan: CheckoutPlan, report: ReportFacts) => void;
+  onToggleAlert: (report: ReportFacts) => void;
 };
 
 export default function ReportPage({
   report,
+  account,
   onBack,
   onCompare,
   onRequest,
+  onOpenCheckout,
+  onToggleAlert,
 }: ReportPageProps) {
   const localNarrative = useMemo(() => buildNarrative(report), [report]);
   const [apiResult, setApiResult] = useState<ApiNarrativeResult | null>(null);
@@ -178,6 +196,10 @@ export default function ReportPage({
     window.print();
   }
 
+  const fullAccess = hasFullReportAccess(account, report.id);
+  const freeShowcase = isFreeShowcase(report.id);
+  const hasAlert = account.alerts.some((item) => item.reportId === report.id);
+
   const brandStyle = {
     "--brand-accent": whiteLabel.enabled ? whiteLabel.accentColor : "#138a72",
   } as CSSProperties;
@@ -207,6 +229,14 @@ export default function ReportPage({
         </div>
 
         <div className="topbar-actions">
+          <button
+            className={`button button-outline hide-sm ${hasAlert ? "button-active-pill" : ""}`}
+            onClick={() => onToggleAlert(report)}
+            title="Monitorar mudança de tendência deste setor"
+          >
+            {hasAlert ? <BellRing size={15} /> : <Bell size={15} />}
+            <span>{hasAlert ? "Alerta ativo" : "Criar alerta"}</span>
+          </button>
           <button
             className={`button button-outline ${whiteLabel.enabled ? "button-active-pill" : ""}`}
             onClick={() => {
@@ -354,6 +384,13 @@ export default function ReportPage({
               <strong>Dados oficiais IBGE SIDRA</strong> (Cód. IBGE {report.ibgeCode}) · PIB Municipal{" "}
               {report.gdpYear}: <strong>{formatGdp(report.municipalGdpThousands)}</strong> ·
               Processado via DuckDB SQL determinístico
+            </span>
+            <span className={`tier-pill ${fullAccess ? "tier-unlocked" : "tier-preview"}`}>
+              {freeShowcase
+                ? "VITRINE GRATUITA"
+                : fullAccess
+                  ? "ACESSO COMPLETO"
+                  : "RESUMO GRATUITO"}
             </span>
           </div>
         )}
@@ -565,11 +602,60 @@ export default function ReportPage({
               </div>
             ) : (
               <div className="narrative-body">
-                {narrative.paragraphs.map((paragraph, index) => (
-                  <p className={index === 0 ? "narrative" : "narrative-secondary"} key={index}>
-                    {paragraph}
+                {(fullAccess ? narrative.paragraphs : narrative.paragraphs.slice(0, 1)).map(
+                  (paragraph, index) => (
+                    <p className={index === 0 ? "narrative" : "narrative-secondary"} key={index}>
+                      {paragraph}
+                    </p>
+                  ),
+                )}
+              </div>
+            )}
+
+            {!fullAccess && (
+              <div className="paywall-card">
+                <div className="paywall-copy">
+                  <span className="section-kicker">CAMADA PAGA · RELATÓRIO COMPLETO</span>
+                  <h3>Desbloqueie a análise completa, séries 2022–2024 e exportação CSV/JSON</h3>
+                  <p>
+                    Você está visualizando o resumo gratuito (vitrine). Libere este relatório avulso
+                    ou ative uma assinatura com marca branca e alertas mensais.
                   </p>
-                ))}
+                </div>
+                <div className="paywall-actions">
+                  <button
+                    className="button button-accent"
+                    onClick={() => onOpenCheckout("avulso", report)}
+                  >
+                    <Unlock size={15} /> Desbloquear avulso — R$ 49
+                  </button>
+                  <button
+                    className="button button-dark"
+                    onClick={() => onOpenCheckout("assinatura", report)}
+                  >
+                    Assinar catálogo completo — R$ 149/mês
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {fullAccess && (
+              <div className="export-row">
+                <span>Exportar dados estruturados:</span>
+                <button
+                  type="button"
+                  className="button button-outline"
+                  onClick={() => downloadReportCsv(report)}
+                >
+                  <FileSpreadsheet size={14} /> Baixar CSV (Excel)
+                </button>
+                <button
+                  type="button"
+                  className="button button-outline"
+                  onClick={() => downloadReportJson(report)}
+                >
+                  <FileJson size={14} /> Baixar JSON de fatos
+                </button>
               </div>
             )}
 
@@ -605,7 +691,7 @@ export default function ReportPage({
           </aside>
         </div>
 
-        {narrative.suppressed ? (
+        {!fullAccess ? null : narrative.suppressed ? (
           <section className="suppressed-charts-notice">
             <Lock size={20} />
             <div>
