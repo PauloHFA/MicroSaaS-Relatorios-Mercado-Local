@@ -1,3 +1,5 @@
+import { getApiBaseUrl } from "./api";
+
 export type LeadPlan = "avulso" | "assinatura" | "marca-branca" | "api";
 
 export type LeadRequest = {
@@ -10,7 +12,7 @@ export type LeadRequest = {
   plan: LeadPlan;
   notes: string;
   createdAt: string;
-  deliveryMode: "webhook" | "local";
+  deliveryMode: "api" | "webhook" | "local";
 };
 
 export type LeadRequestInput = Omit<LeadRequest, "id" | "createdAt" | "deliveryMode">;
@@ -47,10 +49,32 @@ export function trackEvent(type: AnalyticsEvent["type"], label: string): void {
 }
 
 export async function submitLeadRequest(input: LeadRequestInput): Promise<LeadRequest> {
+  const apiBase = getApiBaseUrl();
   const webhookUrl = import.meta.env.VITE_LEADS_WEBHOOK_URL as string | undefined;
-  let deliveryMode: "webhook" | "local" = "local";
 
-  if (webhookUrl && webhookUrl.trim().length > 0) {
+  let deliveryMode: "api" | "webhook" | "local" = "local";
+  let serverId: string | null = null;
+  let serverCreatedAt: string | null = null;
+
+  if (apiBase) {
+    try {
+      const response = await fetch(`${apiBase}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      if (response.ok) {
+        const data = (await response.json()) as { id: string; createdAt: string };
+        deliveryMode = "api";
+        serverId = data.id;
+        serverCreatedAt = data.createdAt;
+      }
+    } catch {
+      // Fallback to webhook or local persistence
+    }
+  }
+
+  if (deliveryMode === "local" && webhookUrl && webhookUrl.trim().length > 0) {
     try {
       const response = await fetch(webhookUrl, {
         method: "POST",
@@ -61,14 +85,14 @@ export async function submitLeadRequest(input: LeadRequestInput): Promise<LeadRe
         deliveryMode = "webhook";
       }
     } catch {
-      // Fall back to local persistence without breaking user flow
+      // Fallback to local persistence
     }
   }
 
   const record: LeadRequest = {
     ...input,
-    id: `req-${Date.now()}`,
-    createdAt: new Date().toISOString(),
+    id: serverId ?? `req-${Date.now()}`,
+    createdAt: serverCreatedAt ?? new Date().toISOString(),
     deliveryMode,
   };
 

@@ -86,9 +86,11 @@ export function RequestModal({
               <div>
                 <span>Registro</span>
                 <strong>
-                  {savedRecord.deliveryMode === "webhook"
-                    ? "Enviado ao atendimento"
-                    : "Salvo localmente no protótipo"}
+                  {savedRecord.deliveryMode === "api"
+                    ? "Salvo na API FastAPI (SQLite)"
+                    : savedRecord.deliveryMode === "webhook"
+                      ? "Enviado ao atendimento"
+                      : "Salvo localmente no navegador"}
                 </strong>
               </div>
             </div>

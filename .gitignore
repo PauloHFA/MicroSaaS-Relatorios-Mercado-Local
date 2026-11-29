@@ -9,4 +9,5 @@ __pycache__/
 .pytest_cache/
 pipeline/data/raw/
 pipeline/data/warehouse/
+backend/data/
 

@@ -22,6 +22,7 @@ import {
   Lock,
   MapPin,
   Palette,
+  RefreshCw,
   ShieldAlert,
   ShieldCheck,
   Upload,
@@ -37,6 +38,11 @@ import {
   formatSigned,
   MIN_STATISTICAL_CELL,
 } from "../data/reportEngine";
+import {
+  generateNarrativeViaApi,
+  isBackendConfigured,
+  type ApiNarrativeResult,
+} from "../lib/api";
 import { trackEvent } from "../lib/leads";
 
 type WhiteLabelConfig = {
@@ -87,12 +93,46 @@ export default function ReportPage({
   onCompare,
   onRequest,
 }: ReportPageProps) {
-  const narrative = useMemo(() => buildNarrative(report), [report]);
+  const localNarrative = useMemo(() => buildNarrative(report), [report]);
+  const [apiResult, setApiResult] = useState<ApiNarrativeResult | null>(null);
+  const [apiLoading, setApiLoading] = useState(false);
+  const [apiError, setApiError] = useState("");
   const [auditOpen, setAuditOpen] = useState(false);
   const [brandDrawerOpen, setBrandDrawerOpen] = useState(false);
   const [whiteLabel, setWhiteLabel] = useState<WhiteLabelConfig>(loadWhiteLabel);
   const [logoError, setLogoError] = useState("");
   const [copied, setCopied] = useState(false);
+
+  const narrative = apiResult
+    ? {
+        ...localNarrative,
+        text: apiResult.text,
+        paragraphs: apiResult.paragraphs,
+        status: apiResult.status,
+        suppressed: apiResult.verification.suppressed,
+        invalidNumbers: apiResult.verification.invalidNumbers,
+        verifiedNumbers: apiResult.verification.verifiedNumbers,
+        semanticChecks: apiResult.verification.semanticChecks,
+      }
+    : localNarrative;
+
+  useEffect(() => {
+    setApiResult(null);
+    setApiError("");
+  }, [report.id]);
+
+  async function handleGenerateViaApi(forceRefresh = false) {
+    setApiLoading(true);
+    setApiError("");
+    try {
+      const result = await generateNarrativeViaApi(report.id, forceRefresh);
+      setApiResult(result);
+    } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Falha ao consultar API.");
+    } finally {
+      setApiLoading(false);
+    }
+  }
 
   useEffect(() => {
     trackEvent("view_report", report.id);
@@ -383,6 +423,50 @@ export default function ReportPage({
                   ))}
                 </ul>
               </div>
+            </div>
+
+            <div className="api-audit-bar">
+              {isBackendConfigured() ? (
+                <>
+                  <div className="api-audit-meta">
+                    {apiResult ? (
+                      <span>
+                        <strong>API Fase 3:</strong> {apiResult.provider} ({apiResult.model}) ·{" "}
+                        {apiResult.cacheHit ? "Cache hit (0 tokens)" : `${apiResult.attempts} tentativa(s), ${apiResult.correctionsTriggered} correção(ões), ${apiResult.totalTokens} tokens`} ·{" "}
+                        Hash <code>{apiResult.factsHash}</code>
+                      </span>
+                    ) : (
+                      <span>
+                        <strong>API Fase 3 conectada:</strong> gere ou reaudite a narrativa sob demanda usando cache, fila e orçamento diário de tokens.
+                      </span>
+                    )}
+                    {apiError && <span className="upload-error">{apiError}</span>}
+                  </div>
+                  <div className="api-audit-actions">
+                    <button
+                      type="button"
+                      className="button button-outline"
+                      disabled={apiLoading}
+                      onClick={() => handleGenerateViaApi(false)}
+                    >
+                      <RefreshCw size={14} />
+                      <span>{apiLoading ? "Auditando..." : "Consultar cache / API"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="button button-dark"
+                      disabled={apiLoading}
+                      onClick={() => handleGenerateViaApi(true)}
+                    >
+                      <span>Regenerar sob demanda</span>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <span className="api-hint">
+                  Verificação executada localmente no navegador. Para ativar geração via LLM, cache SQLite e telemetria de tokens, inicie <code>uvicorn backend.main:app --port 8000</code> e defina <code>VITE_API_BASE_URL=http://localhost:8000</code>.
+                </span>
+              )}
             </div>
           </section>
         )}

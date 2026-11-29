@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import {
+  Activity,
   Building2,
   Check,
   Database,
@@ -9,12 +11,25 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { LeadPlan } from "../lib/leads";
+import { fetchApiMetrics, isBackendConfigured, type ApiMetrics } from "../lib/api";
 
 type CommercialSectionProps = {
   onSelectPlan: (plan: LeadPlan) => void;
 };
 
 export function HowItWorksSection() {
+  const [metrics, setMetrics] = useState<ApiMetrics | null>(null);
+
+  useEffect(() => {
+    if (!isBackendConfigured()) return;
+    let active = true;
+    fetchApiMetrics().then((data) => {
+      if (active && data) setMetrics(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <section className="info-section" id="como-funciona">
       <div className="section-container">
@@ -80,6 +95,36 @@ export function HowItWorksSection() {
             <span>Fonte e período de referência explícitos no rodapé</span>
           </div>
         </div>
+
+        {metrics && (
+          <div className="telemetry-strip" aria-label="Telemetria em tempo real da API">
+            <div className="telemetry-title">
+              <Activity size={16} />
+              <strong>Telemetria da API (Fase 3)</strong>
+            </div>
+            <div className="telemetry-stats">
+              <div>
+                <strong>{metrics.verifierCorrectionRate}%</strong>
+                <span>taxa de correção do verificador</span>
+              </div>
+              <div>
+                <strong>{metrics.cacheHitRate}%</strong>
+                <span>cache hit ({metrics.cachedReports} em cache)</span>
+              </div>
+              <div>
+                <strong>US$ {metrics.avgCostPerFreshReportUsd.toFixed(4)}</strong>
+                <span>custo médio / relatório</span>
+              </div>
+              <div>
+                <strong>
+                  {metrics.dailyBudget.tokensUsed.toLocaleString("pt-BR")} /{" "}
+                  {metrics.dailyBudget.limitTokens.toLocaleString("pt-BR")}
+                </strong>
+                <span>tokens hoje (orçamento diário)</span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
