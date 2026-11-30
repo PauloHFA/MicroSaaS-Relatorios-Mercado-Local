@@ -113,10 +113,16 @@ def create_checkout_order(
     return order
 
 
-def confirm_order(storage: BackendStorage, order_id: str) -> dict[str, Any]:
+def confirm_order(
+    storage: BackendStorage,
+    order_id: str,
+    allow_stripe_manual: bool = False,
+) -> dict[str, Any]:
     order = storage.get_order(order_id)
     if not order:
         raise KeyError(f"Pedido '{order_id}' não encontrado.")
+    if order["provider"] == "stripe" and not allow_stripe_manual:
+        raise PermissionError("Pedidos Stripe só podem ser confirmados via webhook assinado.")
 
     paid_order = storage.mark_order_paid(order_id)
     assert paid_order is not None

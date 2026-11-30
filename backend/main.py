@@ -6,9 +6,9 @@ Execução local:
 
 from __future__ import annotations
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from backend.commerce import (
@@ -28,6 +28,14 @@ from backend.engine import (
     ReportNotFoundError,
 )
 from backend.llm import NarrativeProvider
+from backend.security import (
+    SlidingWindowRateLimiter,
+    create_jwt,
+    extract_bearer_user,
+    verify_admin_key,
+    verify_jwt,
+    verify_stripe_signature,
+)
 from backend.storage import BackendStorage
 
 
@@ -63,6 +71,14 @@ class AlertCreateRequest(BaseModel):
     reportId: str = Field(..., min_length=2, max_length=120)
 
 
+class MagicLinkRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=180)
+
+
+class VerifyMagicTokenRequest(BaseModel):
+    token: str = Field(..., min_length=10)
+
+
 def create_app(
     settings: Settings | None = None,
     provider: NarrativeProvider | None = None,
@@ -91,11 +107,35 @@ def create_app(
         allow_headers=["*"],
     )
 
+    rate_limiter = SlidingWindowRateLimiter(window_seconds=60)
+
+    @api.middleware("http")
+    async def rate_limit_middleware(request: Request, call_next):
+        path = request.url.path
+        if path.startswith("/api/") and path != "/api/health":
+            client_ip = request.client.host if request.client else "unknown"
+            is_expensive = (
+                path.endswith("/generate")
+                or path == "/api/checkout"
+                or path == "/api/auth/request-link"
+            )
+            bucket = "expensive" if is_expensive else "general"
+            limit = cfg.expensive_rate_limit_per_minute if is_expensive else cfg.rate_limit_per_minute
+            allowed, retry_after = rate_limiter.check(client_ip, bucket, limit)
+            if not allowed:
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Limite de requisições excedido. Tente novamente em breve."},
+                    headers={"Retry-After": str(retry_after)},
+                )
+        return await call_next(request)
+
     # Expõe instâncias para inspeção em testes
     api.state.orchestrator = orchestrator
     api.state.storage = storage
     api.state.facts_repo = facts_repo
     api.state.settings = cfg
+    api.state.rate_limiter = rate_limiter
 
     @api.get("/api/health")
     def health() -> dict:
@@ -156,12 +196,14 @@ def create_app(
         return job
 
     @api.post("/api/jobs/resume")
-    def resume_jobs() -> dict:
+    def resume_jobs(request: Request) -> dict:
+        verify_admin_key(request, cfg)
         processed = orchestrator.resume_pending_jobs()
         return {"resumedCount": len(processed), "jobs": processed}
 
     @api.get("/api/metrics")
-    def metrics() -> dict:
+    def metrics(request: Request) -> dict:
+        verify_admin_key(request, cfg)
         return storage.get_metrics(daily_token_budget=cfg.daily_token_budget)
 
     @api.post("/api/leads", status_code=201)
@@ -169,9 +211,54 @@ def create_app(
         return storage.save_lead(body.model_dump())
 
     @api.get("/api/leads")
-    def list_leads(limit: int = Query(default=50, ge=1, le=200)) -> dict:
+    def list_leads(request: Request, limit: int = Query(default=50, ge=1, le=200)) -> dict:
+        verify_admin_key(request, cfg)
         items = storage.list_leads(limit=limit)
         return {"count": len(items), "leads": items}
+
+    # --- Autenticação (Magic Link + JWT HS256) ---
+    @api.post("/api/auth/request-link")
+    def request_magic_link(body: MagicLinkRequest) -> dict:
+        email = body.email.strip().lower()
+        storage.upsert_account(email=email)
+        magic_token = create_jwt(
+            {"sub": email, "purpose": "magic_login"},
+            secret=cfg.jwt_secret,
+            ttl_seconds=900,
+        )
+        return {
+            "email": email,
+            "expiresInSeconds": 900,
+            "delivery": "sandbox-direct",
+            "magicToken": magic_token,
+        }
+
+    @api.post("/api/auth/verify")
+    def verify_magic_token(body: VerifyMagicTokenRequest) -> dict:
+        try:
+            payload = verify_jwt(body.token, cfg.jwt_secret)
+        except ValueError as exc:
+            raise HTTPException(status_code=401, detail=str(exc)) from exc
+        if payload.get("purpose") != "magic_login" or not payload.get("sub"):
+            raise HTTPException(status_code=401, detail="Token de login inválido.")
+
+        email = str(payload["sub"])
+        session_token = create_jwt(
+            {"sub": email, "purpose": "session"},
+            secret=cfg.jwt_secret,
+            ttl_seconds=86_400,
+        )
+        return {
+            "accessToken": session_token,
+            "tokenType": "bearer",
+            "expiresInSeconds": 86_400,
+            "entitlements": storage.get_account_entitlements(email),
+        }
+
+    @api.get("/api/auth/me")
+    def auth_me(request: Request) -> dict:
+        payload = extract_bearer_user(request, cfg)
+        return storage.get_account_entitlements(str(payload["sub"]))
 
     # --- Fase 4: Planos, Checkout, Entitlements, Alertas e Exportações ---
     @api.get("/api/plans")
@@ -201,9 +288,36 @@ def create_app(
     @api.post("/api/checkout/{order_id}/confirm")
     def checkout_confirm(order_id: str) -> dict:
         try:
-            return confirm_order(storage=storage, order_id=order_id)
+            return confirm_order(storage=storage, order_id=order_id, allow_stripe_manual=False)
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+    @api.post("/api/webhooks/stripe")
+    async def stripe_webhook(request: Request) -> dict:
+        raw_body = await request.body()
+        sig_header = request.headers.get("Stripe-Signature", "")
+        if not verify_stripe_signature(raw_body, sig_header, cfg.stripe_webhook_secret):
+            raise HTTPException(status_code=400, detail="Assinatura Stripe-Signature inválida.")
+
+        event = await request.json()
+        event_type = event.get("type", "")
+        if event_type == "checkout.session.completed":
+            session_obj = event.get("data", {}).get("object", {})
+            order_id = (
+                session_obj.get("metadata", {}).get("order_id")
+                or session_obj.get("client_reference_id")
+            )
+            if not order_id:
+                raise HTTPException(status_code=400, detail="order_id ausente no evento Stripe.")
+            try:
+                confirmed = confirm_order(storage=storage, order_id=order_id, allow_stripe_manual=True)
+                return {"received": True, "handled": True, "orderId": order_id, "plan": confirmed["order"]["plan"]}
+            except KeyError as exc:
+                raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+        return {"received": True, "handled": False, "type": event_type}
 
     @api.get("/api/account/entitlements")
     def account_entitlements(email: str = Query(..., min_length=5)) -> dict:
@@ -236,7 +350,8 @@ def create_app(
         return {"deleted": True, "alertId": alert_id}
 
     @api.post("/api/alerts/evaluate")
-    def evaluate_alerts() -> dict:
+    def evaluate_alerts(request: Request) -> dict:
+        verify_admin_key(request, cfg)
         triggered = evaluate_trend_alerts(storage=storage, facts_repo=facts_repo)
         return {"triggeredCount": len(triggered), "triggered": triggered}
 
