@@ -211,7 +211,7 @@ def test_generated_frontend_facts_file_integrity() -> None:
     """Valida que src/data/facts.generated.json existe e cumpre o contrato oficial."""
     assert FRONTEND_FACTS_PATH.exists()
     data = json.loads(FRONTEND_FACTS_PATH.read_text(encoding="utf-8"))
-    assert data["pipelineMeta"]["totalReports"] == 50
+    assert data["pipelineMeta"]["totalReports"] == 120
     assert data["pipelineMeta"]["minStatisticalCell"] == MIN_STATISTICAL_CELL
     for rep in data["reports"]:
         if rep["suppressed"]:

@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from "react";
 export type AppRoute =
   | { page: "home" }
   | { page: "report"; citySlug: string; sectorSlug: string }
-  | { page: "compare"; ids: string[] };
+  | { page: "compare"; ids: string[] }
+  | { page: "opportunities" };
 
 export function parseRoute(pathname: string, search: string): AppRoute {
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
@@ -23,6 +24,10 @@ export function parseRoute(pathname: string, search: string): AppRoute {
       .map((item) => item.trim())
       .filter(Boolean);
     return { page: "compare", ids };
+  }
+
+  if (cleanPath === "/oportunidades") {
+    return { page: "opportunities" };
   }
 
   return { page: "home" };

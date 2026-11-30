@@ -17,13 +17,20 @@ MIN_STATISTICAL_CELL = 5
 STATE_UF = "PB"
 STATE_NAME = "Paraíba"
 
-# 5 municípios piloto da Paraíba cobrindo capital, polos regionais e pequeno município (< 5 empresas em alguns CNAEs)
+# 12 municípios oficiais em 8 estados (Nordeste + Sudeste + Sul), incluindo pequeno município (< 5 empresas)
 PILOT_MUNICIPALITIES = [
     {"ibge_code": "2507507", "name": "João Pessoa", "state": "PB", "state_name": "Paraíba"},
     {"ibge_code": "2504009", "name": "Campina Grande", "state": "PB", "state_name": "Paraíba"},
     {"ibge_code": "2510808", "name": "Patos", "state": "PB", "state_name": "Paraíba"},
     {"ibge_code": "2516201", "name": "Sousa", "state": "PB", "state_name": "Paraíba"},
     {"ibge_code": "2503100", "name": "Cabaceiras", "state": "PB", "state_name": "Paraíba"},
+    {"ibge_code": "2611606", "name": "Recife", "state": "PE", "state_name": "Pernambuco"},
+    {"ibge_code": "2408102", "name": "Natal", "state": "RN", "state_name": "Rio Grande do Norte"},
+    {"ibge_code": "2304400", "name": "Fortaleza", "state": "CE", "state_name": "Ceará"},
+    {"ibge_code": "2927408", "name": "Salvador", "state": "BA", "state_name": "Bahia"},
+    {"ibge_code": "3550308", "name": "São Paulo", "state": "SP", "state_name": "São Paulo"},
+    {"ibge_code": "3106200", "name": "Belo Horizonte", "state": "MG", "state_name": "Minas Gerais"},
+    {"ibge_code": "4106902", "name": "Curitiba", "state": "PR", "state_name": "Paraná"},
 ]
 
 # 10 classes CNAE 2.0 distintas e mapeadas aos códigos oficiais da classificação c12762 (IBGE CEMPRE t/9528)

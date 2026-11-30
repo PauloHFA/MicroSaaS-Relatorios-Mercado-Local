@@ -43,6 +43,7 @@ import { AccountantsSection, HowItWorksSection } from "./components/CatalogSecti
 
 const ReportPage = lazy(() => import("./components/ReportPage"));
 const ComparePage = lazy(() => import("./components/ComparePage"));
+const OpportunitiesPage = lazy(() => import("./components/OpportunitiesPage"));
 
 type SortOption = "default" | "establishments" | "perThousand" | "balanceYoY" | "averageSalary";
 type TrendFilter = "all" | "positive" | "negative" | "suppressed";
@@ -59,13 +60,14 @@ type CheckoutContext = {
   reportTitle?: string;
 };
 
-const states = ["Paraíba"];
+const states = ["Todos os estados", ...new Set(reports.map((report) => report.stateName))];
 const sectors = [...new Set(reports.map((report) => report.sector))];
 
 function App() {
   const { route, navigate } = useRoute();
 
   const [query, setQuery] = useState("");
+  const [stateFilter, setStateFilter] = useState("Todos os estados");
   const [city, setCity] = useState("Todas as cidades");
   const [sector, setSector] = useState("Todos os setores");
   const [trendFilter, setTrendFilter] = useState<TrendFilter>("all");
@@ -77,8 +79,15 @@ function App() {
   const [accountModalOpen, setAccountModalOpen] = useState(false);
 
   const cities = useMemo(
-    () => ["Todas as cidades", ...new Set(reports.map((report) => report.city))],
-    [],
+    () => [
+      "Todas as cidades",
+      ...new Set(
+        reports
+          .filter((r) => stateFilter === "Todos os estados" || r.stateName === stateFilter)
+          .map((report) => report.city),
+      ),
+    ],
+    [stateFilter],
   );
 
   const selectedReport = useMemo(() => {
@@ -91,6 +100,8 @@ function App() {
       document.title = `${selectedReport.sector} em ${selectedReport.city} — Mercado Local`;
     } else if (route.page === "compare") {
       document.title = "Comparador de Mercados — Mercado Local";
+    } else if (route.page === "opportunities") {
+      document.title = "Radar de Oportunidades — Mercado Local";
     } else {
       document.title = "Mercado Local — Inteligência econômica por município";
     }
@@ -101,9 +112,10 @@ function App() {
 
     const list = reports.filter((report) => {
       const searchable = slugify(
-        `${report.city} ${report.sector} ${report.cnae} ${report.cnaeOfficialName}`,
+        `${report.city} ${report.stateName} ${report.state} ${report.sector} ${report.cnae} ${report.cnaeOfficialName}`,
       );
       const matchesQuery = !normalizedQuery || searchable.includes(normalizedQuery);
+      const matchesState = stateFilter === "Todos os estados" || report.stateName === stateFilter;
       const matchesCity = city === "Todas as cidades" || report.city === city;
       const matchesSector = sector === "Todos os setores" || report.sector === sector;
       const matchesTrend =
@@ -112,7 +124,7 @@ function App() {
         (trendFilter === "negative" && !report.suppressed && (report.balanceYoY ?? 0) < 0) ||
         (trendFilter === "suppressed" && report.suppressed);
 
-      return matchesQuery && matchesCity && matchesSector && matchesTrend;
+      return matchesQuery && matchesState && matchesCity && matchesSector && matchesTrend;
     });
 
     if (sortBy === "default") return list;
@@ -122,7 +134,7 @@ function App() {
       const valB = b[sortBy] ?? Number.NEGATIVE_INFINITY;
       return valB - valA;
     });
-  }, [query, city, sector, trendFilter, sortBy]);
+  }, [query, stateFilter, city, sector, trendFilter, sortBy]);
 
   function openReport(report: ReportFacts) {
     navigate(buildReportPath(report.citySlug, report.sectorSlug));
@@ -238,6 +250,20 @@ function App() {
         />
       </Suspense>
     );
+  } else if (route.page === "opportunities") {
+    content = (
+      <Suspense fallback={<div className="route-loading">Carregando radar de oportunidades...</div>}>
+        <OpportunitiesPage
+          onOpenReport={openReport}
+          onCompareIds={(ids) => {
+            setCompareIds(ids);
+            navigate(buildComparePath(ids));
+          }}
+          onBack={() => navigate("/")}
+          onRequest={(reqCity, reqSector) => openModal({ city: reqCity, sector: reqSector })}
+        />
+      </Suspense>
+    );
   } else {
     content = (
       <main>
@@ -253,9 +279,10 @@ function App() {
           </button>
           <nav aria-label="Navegação principal">
             <button onClick={() => scrollToSection("catalog")}>Relatórios</button>
-            <button onClick={() => scrollToSection("como-funciona")}>Como funciona</button>
-            <button onClick={() => scrollToSection("para-contadores")}>Para contadores</button>
+            <button onClick={() => navigate("/oportunidades")}>Oportunidades</button>
             <button onClick={() => navigate(buildComparePath(compareIds))}>Comparar</button>
+            <button onClick={() => scrollToSection("como-funciona")}>Como funciona</button>
+            <button onClick={() => scrollToSection("para-contadores")}>Planos</button>
           </nav>
           <div className="topbar-actions">
             <button
@@ -291,6 +318,12 @@ function App() {
               </button>
               <button
                 className="button button-ghost-light"
+                onClick={() => navigate("/oportunidades")}
+              >
+                Radar de oportunidades
+              </button>
+              <button
+                className="button button-ghost-light"
                 onClick={() => navigate(buildComparePath(compareIds))}
               >
                 <GitCompareArrows size={16} /> Comparar cidades
@@ -300,11 +333,11 @@ function App() {
           <div className="hero-stats">
             <div>
               <strong>{pipelineMeta.totalReports}</strong>
-              <span>relatórios oficiais PB</span>
+              <span>relatórios oficiais</span>
             </div>
             <div>
-              <strong>{pipelineMeta.municipalitiesCount}</strong>
-              <span>municípios (IBGE)</span>
+              <strong>{states.length - 1} UFs</strong>
+              <span>{pipelineMeta.municipalitiesCount} municípios (IBGE)</span>
             </div>
             <div>
               <strong>100%</strong>
@@ -316,7 +349,7 @@ function App() {
         <section className="catalog" id="catalog">
           <div className="catalog-heading">
             <div>
-              <span className="section-kicker">CATÁLOGO OFICIAL · PARAÍBA (IBGE CEMPRE 2022–2024)</span>
+              <span className="section-kicker">CATÁLOGO OFICIAL · IBGE CEMPRE 2022–2024</span>
               <h2>Explore os relatórios disponíveis</h2>
             </div>
             <span className="result-count">{filtered.length} relatórios encontrados</span>
@@ -328,12 +361,19 @@ function App() {
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Buscar cidade, setor ou código CNAE"
+                placeholder="Buscar cidade, estado, setor ou código CNAE"
               />
             </label>
             <label className="select-field">
               <span>Estado</span>
-              <select defaultValue={states[0]} aria-label="Estado">
+              <select
+                value={stateFilter}
+                onChange={(event) => {
+                  setStateFilter(event.target.value);
+                  setCity("Todas as cidades");
+                }}
+                aria-label="Estado"
+              >
                 {states.map((item) => (
                   <option key={item}>{item}</option>
                 ))}
@@ -497,6 +537,7 @@ function App() {
                 className="button button-outline"
                 onClick={() => {
                   setQuery("");
+                  setStateFilter("Todos os estados");
                   setCity("Todas as cidades");
                   setSector("Todos os setores");
                   setTrendFilter("all");

@@ -81,7 +81,7 @@ def test_health_and_reports_catalog(tmp_path: Path) -> None:
     client = TestClient(create_app(settings=_make_settings(tmp_path)))
     health = client.get("/api/health")
     assert health.status_code == 200
-    assert health.json()["reportsLoaded"] == 50
+    assert health.json()["reportsLoaded"] == 120
 
     listing = client.get("/api/reports?city=campina-grande")
     assert listing.status_code == 200

@@ -3,9 +3,9 @@ import { pipelineMeta, reports, slugify } from "./reports";
 import { buildNarrative, MIN_STATISTICAL_CELL, verifyNarrative } from "./reportEngine";
 
 describe("Dataset oficial gerado via DuckDB (facts.generated.json)", () => {
-  it("contém 50 relatórios oficiais (5 municípios da PB × 10 classes CNAE 2.0) com slugs ASCII", () => {
+  it("contém 120 relatórios oficiais (12 municípios em 8 estados × 10 classes CNAE 2.0) com slugs ASCII", () => {
     expect(pipelineMeta.mode).toBe("official-ibge-sidra");
-    expect(reports).toHaveLength(50);
+    expect(reports).toHaveLength(120);
     for (const report of reports) {
       expect(report.sample).toBe(false);
       expect(report.id).toMatch(/^[a-z0-9-]+$/);

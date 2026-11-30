@@ -25,4 +25,8 @@ describe("Router (router.ts)", () => {
       ids: ["campina-grande-padarias", "joao-pessoa-padarias"],
     });
   });
+
+  it("interpreta rota do radar de oportunidades", () => {
+    expect(parseRoute("/oportunidades", "")).toEqual({ page: "opportunities" });
+  });
 });

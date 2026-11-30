@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-29T05:19:17.384369+00:00",
+  "generatedAt": "2026-11-30T12:52:32.613546+00:00",
   "frontendOutput": "facts.generated.json",
-  "totalReports": 50,
+  "totalReports": 120,
   "suppressedReports": 13,
   "sources": {
     "ibge": {
       "source": "IBGE SIDRA",
       "municipios_parquet": "data\\warehouse\\ibge_municipios.parquet",
       "cempre_parquet": "data\\warehouse\\ibge_cempre.parquet",
-      "municipios_count": 5,
-      "cempre_rows": 150,
+      "municipios_count": 12,
+      "cempre_rows": 360,
       "population_year": "2026",
       "gdp_year": "2023",
       "cempre_years": [
@@ -19,31 +19,31 @@
       ],
       "loads": {
         "populacao_estimativa": {
-          "url": "https://apisidra.ibge.gov.br/values/t/6579/n6/2507507,2504009,2510808,2516201,2503100/v/9324/p/last%201",
+          "url": "https://apisidra.ibge.gov.br/values/t/6579/n6/2507507,2504009,2510808,2516201,2503100,2611606,2408102,2304400,2927408,3550308,3106200,4106902/v/9324/p/last%201",
           "cache_file": "populacao_estimativa.json",
-          "sha256": "45931475f3b49e0ea5cbe845d4ede9867e96512fb0620bd6d866bdb23c7094d6",
-          "loaded_at": "2026-11-29T05:19:12.710473+00:00",
+          "sha256": "5273ba63663dbb79055686c0542c9b453c3bf042266bf708a6f7628d648d8588",
+          "loaded_at": "2026-11-30T12:52:27.154187+00:00",
           "from_cache": false
         },
         "populacao_censo2022": {
-          "url": "https://apisidra.ibge.gov.br/values/t/4714/n6/2507507,2504009,2510808,2516201,2503100/v/93/p/last%201",
+          "url": "https://apisidra.ibge.gov.br/values/t/4714/n6/2507507,2504009,2510808,2516201,2503100,2611606,2408102,2304400,2927408,3550308,3106200,4106902/v/93/p/last%201",
           "cache_file": "populacao_censo2022.json",
-          "sha256": "e72489ca69abacc66f6302b5f1196d921c504421de6b32f1165eb9f51b7888af",
-          "loaded_at": "2026-11-29T05:19:13.166444+00:00",
+          "sha256": "3d1e1a5f3ea239bac683ff0bb6594b3446dd3a61d0e5ddafb01a70315e11ca01",
+          "loaded_at": "2026-11-30T12:52:27.550142+00:00",
           "from_cache": false
         },
         "pib_municipal": {
-          "url": "https://apisidra.ibge.gov.br/values/t/5938/n6/2507507,2504009,2510808,2516201,2503100/v/37/p/last%201",
+          "url": "https://apisidra.ibge.gov.br/values/t/5938/n6/2507507,2504009,2510808,2516201,2503100,2611606,2408102,2304400,2927408,3550308,3106200,4106902/v/37/p/last%201",
           "cache_file": "pib_municipal.json",
-          "sha256": "80dc448eca7165653d44187eb617140fec5ba6133be92f5102337725d4513080",
-          "loaded_at": "2026-11-29T05:19:13.662285+00:00",
+          "sha256": "b388321c2ffed9d8c5d029d46e129bc1155be90ad3ae27083ee26591eb6ff1da",
+          "loaded_at": "2026-11-30T12:52:28.033002+00:00",
           "from_cache": false
         },
         "cempre_9528": {
-          "url": "https://apisidra.ibge.gov.br/values/t/9528/n6/2507507,2504009,2510808,2516201,2503100/v/706,708,662/p/2022,2023,2024/c12762/117444,117471,117856,117887,117885,117551,117440,117818,117476,117474",
+          "url": "https://apisidra.ibge.gov.br/values/t/9528/n6/2507507,2504009,2510808,2516201,2503100,2611606,2408102,2304400,2927408,3550308,3106200,4106902/v/706,708,662/p/2022,2023,2024/c12762/117444,117471,117856,117887,117885,117551,117440,117818,117476,117474",
           "cache_file": "cempre_9528.json",
-          "sha256": "d4480d5130db61d7d7ff7ac783d63a54f2ecee0f09593a14b4934c712fecb9c2",
-          "loaded_at": "2026-11-29T05:19:14.259507+00:00",
+          "sha256": "2219f060ba3bad77d86c881518da541c772d91ad5811089185a2da2494ea4670",
+          "loaded_at": "2026-11-30T12:52:28.759169+00:00",
           "from_cache": false
         }
       }
