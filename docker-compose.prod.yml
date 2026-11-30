@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mercado-local-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mercado_local}
+      POSTGRES_USER: ${POSTGRES_USER:-mercado}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque-em-producao}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mercado} -d ${POSTGRES_DB:-mercado_local}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: mercado-local-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-mercado}:${POSTGRES_PASSWORD:-troque-em-producao}@postgres:5432/${POSTGRES_DB:-mercado_local}
+      LLM_PROVIDER: ${LLM_PROVIDER:-deterministic}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      ALERTS_WEBHOOK_URL: ${ALERTS_WEBHOOK_URL:-}
+      JWT_SECRET: ${JWT_SECRET:-troque-em-producao}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-troque-em-producao}
+      DAILY_TOKEN_BUDGET: ${DAILY_TOKEN_BUDGET:-250000}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:8080}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_API_BASE_URL: same-origin
+    container_name: mercado-local-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

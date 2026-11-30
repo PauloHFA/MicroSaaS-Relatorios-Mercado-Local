@@ -29,6 +29,7 @@ from backend.engine import (
 )
 from backend.llm import NarrativeProvider
 from backend.notifications import dispatch_trend_alerts
+from backend.observability import observability_middleware
 from backend.pdf_renderer import render_report_pdf
 from backend.security import (
     SlidingWindowRateLimiter,
@@ -87,7 +88,7 @@ def create_app(
 ) -> FastAPI:
     cfg = settings or load_settings()
     facts_repo = FactsRepository(cfg.facts_path)
-    storage = BackendStorage(cfg.db_path)
+    storage = BackendStorage(cfg.db_path, database_url=cfg.database_url)
     orchestrator = NarrativeOrchestrator(
         settings=cfg,
         facts_repo=facts_repo,
@@ -108,6 +109,8 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    api.middleware("http")(observability_middleware)
 
     rate_limiter = SlidingWindowRateLimiter(window_seconds=60)
 
@@ -145,6 +148,7 @@ def create_app(
             "status": "ok",
             "provider": cfg.llm_provider,
             "model": cfg.llm_model,
+            "storageEngine": storage.engine,
             "reportsLoaded": len(facts_repo.list_reports()),
             "pipelineMeta": facts_repo.pipeline_meta,
         }

@@ -1,12 +1,13 @@
-"""Persistência SQLite para cache, fila de jobs, orçamento diário, telemetria e leads."""
+"""Persistência multi-engine (SQLite local / PostgreSQL via DATABASE_URL) para cache, fila, telemetria e conta."""
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
-from typing import Any
+from typing import Any, Iterator
 import uuid
 
 
@@ -18,134 +19,175 @@ def _utc_day() -> str:
     return datetime.now(tz=timezone.utc).strftime("%Y-%m-%d")
 
 
+def adapt_sql_for_postgres(sql: str) -> str:
+    """Converte placeholders e sintaxe SQLite simples para dialeto PostgreSQL."""
+    out = sql.replace("?", "%s")
+    out = out.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY")
+    return out
+
+
 class BackendStorage:
-    def __init__(self, db_path: Path) -> None:
+    def __init__(self, db_path: Path, database_url: str = "") -> None:
         self.db_path = db_path
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.database_url = database_url.strip()
+        self.engine = "postgresql" if self.database_url.startswith(("postgres://", "postgresql://")) else "sqlite"
+        if self.engine == "sqlite":
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
 
-    def _connect(self) -> sqlite3.Connection:
-        con = sqlite3.connect(self.db_path)
-        con.row_factory = sqlite3.Row
-        return con
+    @contextmanager
+    def _connect(self) -> Iterator[Any]:
+        if self.engine == "postgresql":
+            import psycopg  # type: ignore[import-not-found]
+            from psycopg.rows import dict_row  # type: ignore[import-not-found]
+
+            con = psycopg.connect(self.database_url, row_factory=dict_row)
+            try:
+                yield con
+                con.commit()
+            finally:
+                con.close()
+        else:
+            con = sqlite3.connect(self.db_path)
+            con.row_factory = sqlite3.Row
+            try:
+                yield con
+                con.commit()
+            finally:
+                con.close()
+
+    def _exec(self, con: Any, sql: str, params: tuple[Any, ...] | list[Any] = ()) -> Any:
+        stmt = adapt_sql_for_postgres(sql) if self.engine == "postgresql" else sql
+        return con.execute(stmt, params)
 
     def _init_schema(self) -> None:
-        with self._connect() as con:
-            con.executescript(
-                """
-                CREATE TABLE IF NOT EXISTS narrative_cache (
-                    report_id TEXT NOT NULL,
-                    facts_hash TEXT NOT NULL,
-                    status TEXT NOT NULL,
-                    provider TEXT NOT NULL,
-                    model TEXT NOT NULL,
-                    paragraphs_json TEXT NOT NULL,
-                    text TEXT NOT NULL,
-                    verification_json TEXT NOT NULL,
-                    attempts INTEGER NOT NULL,
-                    corrections_count INTEGER NOT NULL,
-                    total_tokens INTEGER NOT NULL,
-                    estimated_cost_usd REAL NOT NULL,
-                    created_at TEXT NOT NULL,
-                    PRIMARY KEY (report_id, facts_hash)
-                );
-
-                CREATE TABLE IF NOT EXISTS daily_budget (
-                    day_utc TEXT PRIMARY KEY,
-                    tokens_used INTEGER NOT NULL DEFAULT 0,
-                    cost_usd REAL NOT NULL DEFAULT 0.0,
-                    requests_count INTEGER NOT NULL DEFAULT 0
-                );
-
-                CREATE TABLE IF NOT EXISTS generation_jobs (
-                    job_id TEXT PRIMARY KEY,
-                    report_id TEXT NOT NULL,
-                    force_refresh INTEGER NOT NULL DEFAULT 0,
-                    status TEXT NOT NULL,
-                    attempts INTEGER NOT NULL DEFAULT 0,
-                    error_message TEXT,
-                    result_json TEXT,
-                    created_at TEXT NOT NULL,
-                    updated_at TEXT NOT NULL
-                );
-
-                CREATE TABLE IF NOT EXISTS telemetry_runs (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    report_id TEXT NOT NULL,
-                    facts_hash TEXT NOT NULL,
-                    cache_hit INTEGER NOT NULL,
-                    status TEXT NOT NULL,
-                    provider TEXT NOT NULL,
-                    attempts INTEGER NOT NULL,
-                    corrections_count INTEGER NOT NULL,
-                    input_tokens INTEGER NOT NULL,
-                    output_tokens INTEGER NOT NULL,
-                    estimated_cost_usd REAL NOT NULL,
-                    latency_ms INTEGER NOT NULL,
-                    created_at TEXT NOT NULL
-                );
-
-                CREATE TABLE IF NOT EXISTS leads (
-                    id TEXT PRIMARY KEY,
-                    name TEXT NOT NULL,
-                    email TEXT NOT NULL,
-                    company TEXT NOT NULL,
-                    city TEXT NOT NULL,
-                    sector TEXT NOT NULL,
-                    plan TEXT NOT NULL,
-                    notes TEXT NOT NULL,
-                    created_at TEXT NOT NULL
-                );
-
-                CREATE TABLE IF NOT EXISTS accounts (
-                    email TEXT PRIMARY KEY,
-                    name TEXT NOT NULL DEFAULT '',
-                    company TEXT NOT NULL DEFAULT '',
-                    plan_tier TEXT NOT NULL DEFAULT 'free',
-                    api_key TEXT,
-                    active INTEGER NOT NULL DEFAULT 1,
-                    created_at TEXT NOT NULL,
-                    updated_at TEXT NOT NULL
-                );
-
-                CREATE TABLE IF NOT EXISTS orders (
-                    order_id TEXT PRIMARY KEY,
-                    email TEXT NOT NULL,
-                    plan TEXT NOT NULL,
-                    report_id TEXT,
-                    amount_brl REAL NOT NULL,
-                    status TEXT NOT NULL,
-                    provider TEXT NOT NULL,
-                    checkout_url TEXT,
-                    created_at TEXT NOT NULL,
-                    paid_at TEXT
-                );
-
-                CREATE TABLE IF NOT EXISTS report_unlocks (
-                    email TEXT NOT NULL,
-                    report_id TEXT NOT NULL,
-                    order_id TEXT NOT NULL,
-                    created_at TEXT NOT NULL,
-                    PRIMARY KEY (email, report_id)
-                );
-
-                CREATE TABLE IF NOT EXISTS trend_alerts (
-                    alert_id TEXT PRIMARY KEY,
-                    email TEXT NOT NULL,
-                    report_id TEXT NOT NULL,
-                    city TEXT NOT NULL,
-                    sector TEXT NOT NULL,
-                    baseline_sign TEXT NOT NULL,
-                    active INTEGER NOT NULL DEFAULT 1,
-                    created_at TEXT NOT NULL
-                );
-                """
+        ddl_statements = [
+            """
+            CREATE TABLE IF NOT EXISTS narrative_cache (
+                report_id TEXT NOT NULL,
+                facts_hash TEXT NOT NULL,
+                status TEXT NOT NULL,
+                provider TEXT NOT NULL,
+                model TEXT NOT NULL,
+                paragraphs_json TEXT NOT NULL,
+                text TEXT NOT NULL,
+                verification_json TEXT NOT NULL,
+                attempts INTEGER NOT NULL,
+                corrections_count INTEGER NOT NULL,
+                total_tokens INTEGER NOT NULL,
+                estimated_cost_usd REAL NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (report_id, facts_hash)
             )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS daily_budget (
+                day_utc TEXT PRIMARY KEY,
+                tokens_used INTEGER NOT NULL DEFAULT 0,
+                cost_usd REAL NOT NULL DEFAULT 0.0,
+                requests_count INTEGER NOT NULL DEFAULT 0
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS generation_jobs (
+                job_id TEXT PRIMARY KEY,
+                report_id TEXT NOT NULL,
+                force_refresh INTEGER NOT NULL DEFAULT 0,
+                status TEXT NOT NULL,
+                attempts INTEGER NOT NULL DEFAULT 0,
+                error_message TEXT,
+                result_json TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS telemetry_runs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                report_id TEXT NOT NULL,
+                facts_hash TEXT NOT NULL,
+                cache_hit INTEGER NOT NULL,
+                status TEXT NOT NULL,
+                provider TEXT NOT NULL,
+                attempts INTEGER NOT NULL,
+                corrections_count INTEGER NOT NULL,
+                input_tokens INTEGER NOT NULL,
+                output_tokens INTEGER NOT NULL,
+                estimated_cost_usd REAL NOT NULL,
+                latency_ms INTEGER NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS leads (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                company TEXT NOT NULL,
+                city TEXT NOT NULL,
+                sector TEXT NOT NULL,
+                plan TEXT NOT NULL,
+                notes TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS accounts (
+                email TEXT PRIMARY KEY,
+                name TEXT NOT NULL DEFAULT '',
+                company TEXT NOT NULL DEFAULT '',
+                plan_tier TEXT NOT NULL DEFAULT 'free',
+                api_key TEXT,
+                active INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS orders (
+                order_id TEXT PRIMARY KEY,
+                email TEXT NOT NULL,
+                plan TEXT NOT NULL,
+                report_id TEXT,
+                amount_brl REAL NOT NULL,
+                status TEXT NOT NULL,
+                provider TEXT NOT NULL,
+                checkout_url TEXT,
+                created_at TEXT NOT NULL,
+                paid_at TEXT
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS report_unlocks (
+                email TEXT NOT NULL,
+                report_id TEXT NOT NULL,
+                order_id TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (email, report_id)
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS trend_alerts (
+                alert_id TEXT PRIMARY KEY,
+                email TEXT NOT NULL,
+                report_id TEXT NOT NULL,
+                city TEXT NOT NULL,
+                sector TEXT NOT NULL,
+                baseline_sign TEXT NOT NULL,
+                active INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL
+            )
+            """,
+        ]
+        with self._connect() as con:
+            for stmt in ddl_statements:
+                self._exec(con, stmt)
 
     # --- Cache ---
     def get_cached_narrative(self, report_id: str, facts_hash: str) -> dict[str, Any] | None:
         with self._connect() as con:
-            row = con.execute(
+            row = self._exec(
+                con,
                 "SELECT * FROM narrative_cache WHERE report_id = ? AND facts_hash = ?",
                 (report_id, facts_hash),
             ).fetchone()
@@ -170,13 +212,26 @@ class BackendStorage:
 
     def save_cached_narrative(self, record: dict[str, Any]) -> None:
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
-                INSERT OR REPLACE INTO narrative_cache (
+                INSERT INTO narrative_cache (
                     report_id, facts_hash, status, provider, model,
                     paragraphs_json, text, verification_json, attempts,
                     corrections_count, total_tokens, estimated_cost_usd, created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(report_id, facts_hash) DO UPDATE SET
+                    status = excluded.status,
+                    provider = excluded.provider,
+                    model = excluded.model,
+                    paragraphs_json = excluded.paragraphs_json,
+                    text = excluded.text,
+                    verification_json = excluded.verification_json,
+                    attempts = excluded.attempts,
+                    corrections_count = excluded.corrections_count,
+                    total_tokens = excluded.total_tokens,
+                    estimated_cost_usd = excluded.estimated_cost_usd,
+                    created_at = excluded.created_at
                 """,
                 (
                     record["reportId"],
@@ -199,7 +254,7 @@ class BackendStorage:
     def get_today_budget_usage(self) -> dict[str, Any]:
         day = _utc_day()
         with self._connect() as con:
-            row = con.execute("SELECT * FROM daily_budget WHERE day_utc = ?", (day,)).fetchone()
+            row = self._exec(con, "SELECT * FROM daily_budget WHERE day_utc = ?", (day,)).fetchone()
         if not row:
             return {"dayUtc": day, "tokensUsed": 0, "costUsd": 0.0, "requestsCount": 0}
         return {
@@ -212,14 +267,15 @@ class BackendStorage:
     def record_budget_usage(self, tokens: int, cost_usd: float) -> None:
         day = _utc_day()
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
                 INSERT INTO daily_budget (day_utc, tokens_used, cost_usd, requests_count)
                 VALUES (?, ?, ?, 1)
                 ON CONFLICT(day_utc) DO UPDATE SET
-                    tokens_used = tokens_used + excluded.tokens_used,
-                    cost_usd = cost_usd + excluded.cost_usd,
-                    requests_count = requests_count + 1
+                    tokens_used = daily_budget.tokens_used + excluded.tokens_used,
+                    cost_usd = daily_budget.cost_usd + excluded.cost_usd,
+                    requests_count = daily_budget.requests_count + 1
                 """,
                 (day, int(tokens), float(cost_usd)),
             )
@@ -240,7 +296,8 @@ class BackendStorage:
         latency_ms: int,
     ) -> None:
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
                 INSERT INTO telemetry_runs (
                     report_id, facts_hash, cache_hit, status, provider,
@@ -267,7 +324,8 @@ class BackendStorage:
     def get_metrics(self, daily_token_budget: int) -> dict[str, Any]:
         budget = self.get_today_budget_usage()
         with self._connect() as con:
-            summary = con.execute(
+            summary = self._exec(
+                con,
                 """
                 SELECT
                     COUNT(*) AS total_runs,
@@ -280,11 +338,11 @@ class BackendStorage:
                     COALESCE(SUM(estimated_cost_usd), 0.0) AS total_cost_usd,
                     COALESCE(AVG(latency_ms), 0.0) AS avg_latency_ms
                 FROM telemetry_runs
-                """
+                """,
             ).fetchone()
-            cached_count = con.execute("SELECT COUNT(*) FROM narrative_cache").fetchone()[0]
-            leads_count = con.execute("SELECT COUNT(*) FROM leads").fetchone()[0]
-            jobs_count = con.execute("SELECT COUNT(*) FROM generation_jobs").fetchone()[0]
+            cached_count = self._exec(con, "SELECT COUNT(*) AS cnt FROM narrative_cache").fetchone()["cnt"]
+            leads_count = self._exec(con, "SELECT COUNT(*) AS cnt FROM leads").fetchone()["cnt"]
+            jobs_count = self._exec(con, "SELECT COUNT(*) AS cnt FROM generation_jobs").fetchone()["cnt"]
 
         total_runs = int(summary["total_runs"] or 0)
         cache_hits = int(summary["cache_hits"] or 0)
@@ -320,7 +378,8 @@ class BackendStorage:
         job_id = f"job-{uuid.uuid4().hex[:10]}"
         now = _utc_now()
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
                 INSERT INTO generation_jobs (
                     job_id, report_id, force_refresh, status, attempts,
@@ -341,7 +400,8 @@ class BackendStorage:
     ) -> None:
         now = _utc_now()
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
                 UPDATE generation_jobs
                 SET status = ?,
@@ -363,8 +423,8 @@ class BackendStorage:
 
     def get_job(self, job_id: str) -> dict[str, Any] | None:
         with self._connect() as con:
-            row = con.execute(
-                "SELECT * FROM generation_jobs WHERE job_id = ?", (job_id,)
+            row = self._exec(
+                con, "SELECT * FROM generation_jobs WHERE job_id = ?", (job_id,)
             ).fetchone()
         if not row:
             return None
@@ -382,8 +442,9 @@ class BackendStorage:
 
     def list_pending_jobs(self) -> list[dict[str, Any]]:
         with self._connect() as con:
-            rows = con.execute(
-                "SELECT job_id FROM generation_jobs WHERE status IN ('queued', 'running') ORDER BY created_at ASC"
+            rows = self._exec(
+                con,
+                "SELECT job_id FROM generation_jobs WHERE status IN ('queued', 'running') ORDER BY created_at ASC",
             ).fetchall()
         return [job for r in rows if (job := self.get_job(r["job_id"])) is not None]
 
@@ -403,7 +464,8 @@ class BackendStorage:
             "createdAt": now,
         }
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
                 INSERT INTO leads (id, name, email, company, city, sector, plan, notes, created_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -424,8 +486,8 @@ class BackendStorage:
 
     def list_leads(self, limit: int = 50) -> list[dict[str, Any]]:
         with self._connect() as con:
-            rows = con.execute(
-                "SELECT * FROM leads ORDER BY created_at DESC LIMIT ?", (limit,)
+            rows = self._exec(
+                con, "SELECT * FROM leads ORDER BY created_at DESC LIMIT ?", (limit,)
             ).fetchall()
         return [
             {
@@ -454,15 +516,16 @@ class BackendStorage:
         normalized_email = email.strip().lower()
         now = _utc_now()
         with self._connect() as con:
-            existing = con.execute(
-                "SELECT * FROM accounts WHERE email = ?", (normalized_email,)
+            existing = self._exec(
+                con, "SELECT * FROM accounts WHERE email = ?", (normalized_email,)
             ).fetchone()
             if existing:
                 next_plan = plan_tier if plan_tier is not None else existing["plan_tier"]
                 next_key = api_key if api_key is not None else existing["api_key"]
                 next_name = name or existing["name"]
                 next_company = company or existing["company"]
-                con.execute(
+                self._exec(
+                    con,
                     """
                     UPDATE accounts
                     SET name = ?, company = ?, plan_tier = ?, api_key = ?, updated_at = ?
@@ -471,7 +534,8 @@ class BackendStorage:
                     (next_name, next_company, next_plan, next_key, now, normalized_email),
                 )
             else:
-                con.execute(
+                self._exec(
+                    con,
                     """
                     INSERT INTO accounts (email, name, company, plan_tier, api_key, active, created_at, updated_at)
                     VALUES (?, ?, ?, ?, ?, 1, ?, ?)
@@ -493,7 +557,8 @@ class BackendStorage:
         now = _utc_now()
         normalized_email = email.strip().lower()
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
                 INSERT INTO orders (
                     order_id, email, plan, report_id, amount_brl, status,
@@ -506,7 +571,7 @@ class BackendStorage:
 
     def get_order(self, order_id: str) -> dict[str, Any] | None:
         with self._connect() as con:
-            row = con.execute("SELECT * FROM orders WHERE order_id = ?", (order_id,)).fetchone()
+            row = self._exec(con, "SELECT * FROM orders WHERE order_id = ?", (order_id,)).fetchone()
         if not row:
             return None
         return {
@@ -525,7 +590,8 @@ class BackendStorage:
     def mark_order_paid(self, order_id: str) -> dict[str, Any] | None:
         now = _utc_now()
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 "UPDATE orders SET status = 'paid', paid_at = ? WHERE order_id = ?",
                 (now, order_id),
             )
@@ -535,10 +601,12 @@ class BackendStorage:
         normalized_email = email.strip().lower()
         now = _utc_now()
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
-                INSERT OR IGNORE INTO report_unlocks (email, report_id, order_id, created_at)
+                INSERT INTO report_unlocks (email, report_id, order_id, created_at)
                 VALUES (?, ?, ?, ?)
+                ON CONFLICT(email, report_id) DO NOTHING
                 """,
                 (normalized_email, report_id, order_id, now),
             )
@@ -546,14 +614,16 @@ class BackendStorage:
     def get_account_entitlements(self, email: str) -> dict[str, Any]:
         normalized_email = email.strip().lower()
         with self._connect() as con:
-            acc = con.execute(
-                "SELECT * FROM accounts WHERE email = ?", (normalized_email,)
+            acc = self._exec(
+                con, "SELECT * FROM accounts WHERE email = ?", (normalized_email,)
             ).fetchone()
-            unlocks = con.execute(
+            unlocks = self._exec(
+                con,
                 "SELECT report_id FROM report_unlocks WHERE email = ? ORDER BY created_at DESC",
                 (normalized_email,),
             ).fetchall()
-            alerts = con.execute(
+            alerts = self._exec(
+                con,
                 "SELECT * FROM trend_alerts WHERE email = ? AND active = 1 ORDER BY created_at DESC",
                 (normalized_email,),
             ).fetchall()
@@ -594,7 +664,8 @@ class BackendStorage:
         now = _utc_now()
         normalized_email = email.strip().lower()
         with self._connect() as con:
-            con.execute(
+            self._exec(
+                con,
                 """
                 INSERT INTO trend_alerts (alert_id, email, report_id, city, sector, baseline_sign, active, created_at)
                 VALUES (?, ?, ?, ?, ?, ?, 1, ?)
@@ -614,13 +685,14 @@ class BackendStorage:
     def list_alerts(self, email: str | None = None) -> list[dict[str, Any]]:
         with self._connect() as con:
             if email:
-                rows = con.execute(
+                rows = self._exec(
+                    con,
                     "SELECT * FROM trend_alerts WHERE email = ? AND active = 1 ORDER BY created_at DESC",
                     (email.strip().lower(),),
                 ).fetchall()
             else:
-                rows = con.execute(
-                    "SELECT * FROM trend_alerts WHERE active = 1 ORDER BY created_at DESC"
+                rows = self._exec(
+                    con, "SELECT * FROM trend_alerts WHERE active = 1 ORDER BY created_at DESC"
                 ).fetchall()
         return [
             {
@@ -637,7 +709,8 @@ class BackendStorage:
 
     def delete_alert(self, alert_id: str) -> bool:
         with self._connect() as con:
-            cur = con.execute(
+            cur = self._exec(
+                con,
                 "UPDATE trend_alerts SET active = 0 WHERE alert_id = ? AND active = 1",
                 (alert_id,),
             )

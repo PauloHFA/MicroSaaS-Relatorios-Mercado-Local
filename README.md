@@ -8,28 +8,30 @@ Plataforma micro-SaaS completa de relatórios de inteligência econômica local 
    - `pipeline/ingest/ibge.py`: ingestão ao vivo da API oficial do **IBGE SIDRA** — CEMPRE (`t/9528`, série anual 2022–2024 por classe CNAE 2.0), Estimativas Populacionais (`t/6579`), Censo 2022 (`t/4714`) e PIB Municipal (`t/5938`) em **Parquet**.
    - `pipeline/ingest/cnpj_rfb.py` e `pipeline/ingest/caged_pdet.py`: conectores DuckDB prontos para bases locais do **CNPJ Aberto (RFB)** (sem dados pessoais de sócios — LGPD) e **Novo CAGED (PDET/MTE)**.
    - `pipeline/sql/build_facts.sql` + `pipeline/warehouse.py`: calcula densidade por mil habitantes, variações anuais, salário médio mensal estimado e benchmarks estaduais, aplicando **sigilo estatístico (`< 5` unidades locais) diretamente na camada SQL**.
-   - Gera `src/data/facts.generated.json` com **50 relatórios oficiais na Paraíba** (*João Pessoa, Campina Grande, Patos, Sousa e Cabaceiras* × 10 classes CNAE 2.0).
+   - Gera `src/data/facts.generated.json` com **120 relatórios oficiais em 12 municípios de 8 estados** (*João Pessoa, Campina Grande, Patos, Sousa, Cabaceiras, Recife, Natal, Fortaleza, Salvador, São Paulo, Belo Horizonte e Curitiba* × 10 classes CNAE 2.0), atualizado automaticamente todo mês via `.github/workflows/refresh-data.yml`.
 
-2. **Backend FastAPI — Narrativa com IA, Dupla Verificação e Governança de Custos (`backend/`)**
-   - `backend/verifier.py`: extrai todos os números do texto gerado e audita contra o JSON de fatos, executa revisão semântica (coerência direcional, sigilo `< 5` e prudência interpretativa) e produz feedback estruturado para correção.
-   - `backend/llm.py`: adaptadores para **OpenAI**, **Google Gemini** e provedor **determinístico local** (custo zero). O modelo recebe exclusivamente o JSON de fatos.
-   - `backend/engine.py` + `backend/storage.py` (SQLite):
-     - **Loop de autocorreção automática** (até `MAX_CORRECTION_ATTEMPTS`) e bloqueio rígido de publicação caso persista divergência.
-     - **Cache por `(report_id, facts_hash)`** para regeneração incremental mensal (0 tokens quando os fatos não mudam).
-     - **Orçamento diário de tokens (`DAILY_TOKEN_BUDGET`)**, **fila assíncrona com retomada (`/api/jobs`)**, **leads persistentes (`/api/leads`)** e **telemetria (`/api/metrics`)** (taxa de correção do verificador, cache hit rate e custo médio por relatório).
+2. **Backend FastAPI — IA, Segurança, PDF Editorial e Observabilidade (`backend/`)**
+   - `backend/verifier.py`, `backend/llm.py`, `backend/engine.py`: adaptadores **OpenAI**, **Gemini** e **determinístico local**, loop de autocorreção, cache por `facts_hash`, fila com retomada (`/api/jobs`), orçamento diário (`DAILY_TOKEN_BUDGET`) e telemetria (`/api/metrics`).
+   - `backend/security.py`: autenticação **Magic Link + JWT HS256**, proteção de endpoints operacionais com `X-Admin-Key`, validação **HMAC-SHA256 de webhooks do Stripe (`/api/webhooks/stripe`)** e **rate limiting** por IP/rota.
+   - `backend/pdf_renderer.py`: geração de **PDF editorial binário no servidor (`/api/reports/{id}/pdf`)** via ReportLab com gráficos vetoriais, marca branca e sigilo `< 5`.
+   - `backend/observability.py` + `backend/storage.py`: logs estruturados em JSON com `X-Request-ID` e persistência multi-engine (**SQLite local** ou **PostgreSQL** via `DATABASE_URL` + `docker-compose.prod.yml`).
 
-3. **Camada Comercial Micro-SaaS (`backend/commerce.py` + `src/components/CheckoutModal.tsx` + `src/components/AccountModal.tsx`)**
-   - **Modelo freemium:** 3 relatórios completos de vitrine gratuita + resumo executivo nos demais 47 relatórios, com desbloqueio avulso (`R$ 49`), Assinatura + Alertas (`R$ 149/mês`), Marca Branca para Contadores (`R$ 299/mês`) e API B2B (`R$ 490/mês`).
-   - **Checkout:** pronto para **Stripe Checkout** via `STRIPE_SECRET_KEY`, com modo **sandbox transparente** para demonstração local.
-   - **Alertas de mudança de tendência (`/api/alerts` e `/api/alerts/evaluate`)**, **exportação CSV (Excel PT-BR) / JSON (`/api/reports/{id}/export`)** e **HTML editorial pronto para PDF (`/api/reports/{id}/editorial-html`)** respeitando sigilo estatístico `< 5`.
+3. **Camada Comercial Micro-SaaS e Radar de Oportunidades**
+   - **Modelo freemium:** 3 relatórios completos de vitrine gratuita + resumo nos demais, com desbloqueio avulso (`R$ 49`), Assinatura + Alertas (`R$ 149/mês`), Marca Branca Contadores (`R$ 299/mês`) e API B2B (`R$ 490/mês`).
+   - **Radar de Oportunidades (`/oportunidades`):** ranking de lacunas de oferta por CNAE comparando densidade local contra a média dos mercados analisados + PIB per capita.
+   - **Alertas de mudança de tendência (`/api/alerts`, `/api/alerts/evaluate` + `backend/notifications.py`)** e **exportação CSV/JSON/PDF**.
 
 4. **Frontend React + Vite (`src/`)**
-   - Catálogo com busca sem acentos, filtros de tendência/sigilo, ordenação, **comparador lado a lado (`/comparar`)**, **modo marca branca com upload de logo e exportação PDF**, painel de conta/alertas e integração progressiva à API FastAPI.
+   - Catálogo multi-estado com busca sem acentos, filtros de tendência/sigilo, ordenação, **comparador lado a lado (`/comparar`)**, **Radar de Oportunidades (`/oportunidades`)**, **modo marca branca** e painel **Minha Conta**.
 
 ## Executar com Docker Compose (Frontend + Backend integrados)
 
 ```powershell
+# Ambiente local (SQLite persistente)
 docker compose up --build
+
+# Ambiente de produção (com PostgreSQL 16)
+docker compose -f docker-compose.prod.yml up --build
 ```
 
 - Aplicação web (Nginx + proxy `/api/`): `http://localhost:8080`

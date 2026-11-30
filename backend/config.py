@@ -16,6 +16,7 @@ DEFAULT_DB_PATH = BACKEND_DIR / "data" / "mercado_local_api.db"
 class Settings:
     facts_path: Path = FACTS_PATH
     db_path: Path = DEFAULT_DB_PATH
+    database_url: str = ""  # Opcional: postgresql://user:pass@host:5432/dbname (default: SQLite local)
     llm_provider: str = "deterministic"  # deterministic | openai | gemini
     llm_model: str = "gpt-4o-mini"
     openai_api_key: str = ""
@@ -46,6 +47,7 @@ def load_settings() -> Settings:
     return Settings(
         facts_path=Path(os.getenv("FACTS_PATH", str(FACTS_PATH))),
         db_path=Path(os.getenv("API_DB_PATH", str(DEFAULT_DB_PATH))),
+        database_url=os.getenv("DATABASE_URL", "").strip(),
         llm_provider=os.getenv("LLM_PROVIDER", "deterministic").strip().lower(),
         llm_model=os.getenv("LLM_MODEL", "gpt-4o-mini").strip(),
         openai_api_key=os.getenv("OPENAI_API_KEY", "").strip(),

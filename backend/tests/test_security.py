@@ -125,3 +125,34 @@ def test_rate_limiter_enforces_429_on_expensive_routes(tmp_path: Path) -> None:
     assert r2.status_code == 200
     assert r3.status_code == 429
     assert "Retry-After" in r3.headers
+
+
+def test_observability_request_id_json_formatter_and_pg_adapter(tmp_path: Path) -> None:
+    import logging
+    from backend.observability import JsonLogFormatter
+    from backend.storage import adapt_sql_for_postgres
+
+    client = TestClient(create_app(settings=_secure_settings(tmp_path)))
+
+    # Gera X-Request-ID automaticamente e também propaga ID enviado pelo cliente
+    auto = client.get("/api/health")
+    assert auto.status_code == 200
+    assert auto.headers["X-Request-ID"].startswith("req-")
+    assert auto.json()["storageEngine"] == "sqlite"
+
+    custom = client.get("/api/health", headers={"X-Request-ID": "trace-abc-123"})
+    assert custom.headers["X-Request-ID"] == "trace-abc-123"
+
+    # Formatter gera JSON estruturado válido
+    fmt = JsonLogFormatter()
+    rec = logging.LogRecord("mercado_local", logging.INFO, "", 0, "http_request", (), None)
+    rec.request_id = "trace-abc-123"
+    rec.status_code = 200
+    parsed = json.loads(fmt.format(rec))
+    assert parsed["request_id"] == "trace-abc-123"
+    assert parsed["status_code"] == 200
+
+    # Conversão SQLite -> PostgreSQL
+    pg_sql = adapt_sql_for_postgres("SELECT * FROM leads WHERE id = ? AND plan = ?")
+    assert pg_sql == "SELECT * FROM leads WHERE id = %s AND plan = %s"
+    assert "SERIAL PRIMARY KEY" in adapt_sql_for_postgres("id INTEGER PRIMARY KEY AUTOINCREMENT")
