@@ -28,6 +28,7 @@ from backend.engine import (
     ReportNotFoundError,
 )
 from backend.llm import NarrativeProvider
+from backend.notifications import dispatch_trend_alerts
 from backend.security import (
     SlidingWindowRateLimiter,
     create_jwt,
@@ -353,7 +354,12 @@ def create_app(
     def evaluate_alerts(request: Request) -> dict:
         verify_admin_key(request, cfg)
         triggered = evaluate_trend_alerts(storage=storage, facts_repo=facts_repo)
-        return {"triggeredCount": len(triggered), "triggered": triggered}
+        dispatch = dispatch_trend_alerts(triggered, webhook_url=cfg.alerts_webhook_url)
+        return {
+            "triggeredCount": len(triggered),
+            "triggered": triggered,
+            "dispatch": dispatch,
+        }
 
     @api.get("/api/reports/{report_id}/export")
     def export_report(

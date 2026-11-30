@@ -27,6 +27,7 @@ class Settings:
     output_cost_per_1m_usd: float = 0.60
     stripe_secret_key: str = ""
     stripe_webhook_secret: str = ""
+    alerts_webhook_url: str = ""
     jwt_secret: str = "dev-insecure-jwt-secret-change-in-production"
     admin_api_key: str = ""
     rate_limit_per_minute: int = 120
@@ -56,6 +57,7 @@ def load_settings() -> Settings:
         output_cost_per_1m_usd=float(os.getenv("OUTPUT_COST_PER_1M_USD", "0.60")),
         stripe_secret_key=os.getenv("STRIPE_SECRET_KEY", "").strip(),
         stripe_webhook_secret=os.getenv("STRIPE_WEBHOOK_SECRET", "").strip(),
+        alerts_webhook_url=os.getenv("ALERTS_WEBHOOK_URL", "").strip(),
         jwt_secret=os.getenv("JWT_SECRET", "dev-insecure-jwt-secret-change-in-production").strip(),
         admin_api_key=os.getenv("ADMIN_API_KEY", "").strip(),
         rate_limit_per_minute=int(os.getenv("RATE_LIMIT_PER_MINUTE", "120")),
