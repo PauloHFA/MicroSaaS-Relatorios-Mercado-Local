@@ -44,6 +44,7 @@ import {
   MIN_STATISTICAL_CELL,
 } from "../data/reportEngine";
 import {
+  buildApiUrl,
   generateNarrativeViaApi,
   isBackendConfigured,
   type ApiNarrativeResult,
@@ -193,6 +194,18 @@ export default function ReportPage({
 
   function handleExportPdf() {
     trackEvent("export_pdf", report.id);
+    if (isBackendConfigured()) {
+      const params = new URLSearchParams();
+      if (whiteLabel.enabled) {
+        params.set("officeName", whiteLabel.officeName);
+        params.set("subtitle", whiteLabel.subtitle);
+        params.set("accentColor", whiteLabel.accentColor);
+      }
+      const query = params.toString();
+      const url = buildApiUrl(`/api/reports/${encodeURIComponent(report.id)}/pdf${query ? `?${query}` : ""}`);
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
     window.print();
   }
 

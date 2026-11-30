@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
 from backend.commerce import (
@@ -29,6 +29,7 @@ from backend.engine import (
 )
 from backend.llm import NarrativeProvider
 from backend.notifications import dispatch_trend_alerts
+from backend.pdf_renderer import render_report_pdf
 from backend.security import (
     SlidingWindowRateLimiter,
     create_jwt,
@@ -402,6 +403,32 @@ def create_app(
             accent_color=accentColor,
         )
         return HTMLResponse(content=html_doc)
+
+    @api.get("/api/reports/{report_id}/pdf")
+    def export_editorial_pdf(
+        report_id: str,
+        officeName: str = Query(default=""),
+        subtitle: str = Query(default=""),
+        accentColor: str = Query(default="#0f4c42"),
+    ) -> Response:
+        try:
+            facts = facts_repo.get_report(report_id)
+        except ReportNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+        narrative = orchestrator.generate_report_narrative(report_id, force_refresh=False)
+        pdf_bytes = render_report_pdf(
+            facts=facts,
+            narrative=narrative,
+            office_name=officeName,
+            subtitle=subtitle,
+            accent_color=accentColor,
+        )
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'attachment; filename="{report_id}.pdf"'},
+        )
 
     return api
 

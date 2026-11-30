@@ -279,3 +279,16 @@ def test_trend_alerts_and_csv_html_exports_respect_statistical_disclosure(tmp_pa
     assert html_res.status_code == 200
     assert "Escritorio Teste" in html_res.text
     assert "Fontes oficiais" in html_res.text
+
+    # PDF binário gerado no servidor (ReportLab) com gráficos vetoriais + versão sob sigilo
+    pdf_res = client.get(
+        "/api/reports/campina-grande-padarias/pdf?officeName=Contabilidade%20Teste&accentColor=%231d3557"
+    )
+    assert pdf_res.status_code == 200
+    assert pdf_res.headers["content-type"].startswith("application/pdf")
+    assert pdf_res.content.startswith(b"%PDF-")
+    assert len(pdf_res.content) > 1500
+
+    pdf_sup = client.get("/api/reports/cabaceiras-padarias/pdf")
+    assert pdf_sup.status_code == 200
+    assert pdf_sup.content.startswith(b"%PDF-")
