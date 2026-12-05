@@ -1,6 +1,6 @@
 {
   "pipelineMeta": {
-    "generatedAt": "2026-11-30T12:52:32.613546+00:00",
+    "generatedAt": "2026-12-05T14:45:18.486826+00:00",
     "engine": "Python + DuckDB + Parquet",
     "mode": "official-ibge-sidra",
     "minStatisticalCell": 5,
@@ -60,7 +60,7 @@
           "salarioMedio": 2458
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -135,7 +135,7 @@
           "salarioMedio": 5198
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -210,7 +210,7 @@
           "salarioMedio": 3739
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -285,7 +285,7 @@
           "salarioMedio": 3691
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -360,7 +360,7 @@
           "salarioMedio": 2307
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -435,7 +435,7 @@
           "salarioMedio": 2486
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -510,7 +510,7 @@
           "salarioMedio": 3060
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -585,7 +585,7 @@
           "salarioMedio": 2083
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -660,7 +660,7 @@
           "salarioMedio": 3173
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -735,7 +735,7 @@
           "salarioMedio": 3125
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -810,7 +810,7 @@
           "salarioMedio": 1343
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -885,7 +885,7 @@
           "salarioMedio": 2271
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -960,7 +960,7 @@
           "salarioMedio": 3125
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1035,7 +1035,7 @@
           "salarioMedio": 1870
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1110,7 +1110,7 @@
           "salarioMedio": 1561
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1185,7 +1185,7 @@
           "salarioMedio": 1626
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1260,7 +1260,7 @@
           "salarioMedio": 1540
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1335,7 +1335,7 @@
           "salarioMedio": 1542
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1410,7 +1410,7 @@
           "salarioMedio": 1854
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1485,7 +1485,7 @@
           "salarioMedio": 1783
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1560,7 +1560,7 @@
           "salarioMedio": 1455
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1635,7 +1635,7 @@
           "salarioMedio": 2125
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1710,7 +1710,7 @@
           "salarioMedio": 2628
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1785,7 +1785,7 @@
           "salarioMedio": 2018
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1860,7 +1860,7 @@
           "salarioMedio": 1586
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -1935,7 +1935,7 @@
           "salarioMedio": 1759
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2010,7 +2010,7 @@
           "salarioMedio": 1653
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2085,7 +2085,7 @@
           "salarioMedio": 1700
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2160,7 +2160,7 @@
           "salarioMedio": 2511
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2235,7 +2235,7 @@
           "salarioMedio": 2534
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2310,7 +2310,7 @@
           "salarioMedio": 1860
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2385,7 +2385,7 @@
           "salarioMedio": 2658
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2460,7 +2460,7 @@
           "salarioMedio": 3105
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2535,7 +2535,7 @@
           "salarioMedio": 2400
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2610,7 +2610,7 @@
           "salarioMedio": 1714
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2685,7 +2685,7 @@
           "salarioMedio": 1877
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2760,7 +2760,7 @@
           "salarioMedio": 2049
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2835,7 +2835,7 @@
           "salarioMedio": 1705
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2910,7 +2910,7 @@
           "salarioMedio": 2179
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -2985,7 +2985,7 @@
           "salarioMedio": 2463
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3060,7 +3060,7 @@
           "salarioMedio": 1624
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3135,7 +3135,7 @@
           "salarioMedio": 2760
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3210,7 +3210,7 @@
           "salarioMedio": 3277
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3285,7 +3285,7 @@
           "salarioMedio": 2731
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3360,7 +3360,7 @@
           "salarioMedio": 2297
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3435,7 +3435,7 @@
           "salarioMedio": 2220
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3510,7 +3510,7 @@
           "salarioMedio": 2311
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3585,7 +3585,7 @@
           "salarioMedio": 2300
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3660,7 +3660,7 @@
           "salarioMedio": 2272
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3735,7 +3735,7 @@
           "salarioMedio": 3291
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3810,7 +3810,7 @@
           "salarioMedio": 1645
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3885,7 +3885,7 @@
           "salarioMedio": 2195
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -3960,7 +3960,7 @@
           "salarioMedio": 2715
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4035,7 +4035,7 @@
           "salarioMedio": 2472
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4110,7 +4110,7 @@
           "salarioMedio": 2453
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4185,7 +4185,7 @@
           "salarioMedio": 1879
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4260,7 +4260,7 @@
           "salarioMedio": 1558
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4335,7 +4335,7 @@
           "salarioMedio": 1676
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4410,7 +4410,7 @@
           "salarioMedio": 1996
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4485,7 +4485,7 @@
           "salarioMedio": 2207
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4560,7 +4560,7 @@
           "salarioMedio": 1344
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4635,7 +4635,7 @@
           "salarioMedio": 1879
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4710,7 +4710,7 @@
           "salarioMedio": 2492
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4785,7 +4785,7 @@
           "salarioMedio": 1715
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4860,7 +4860,7 @@
           "salarioMedio": 1579
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -4935,7 +4935,7 @@
           "salarioMedio": 1630
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5010,7 +5010,7 @@
           "salarioMedio": 1729
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5085,7 +5085,7 @@
           "salarioMedio": 1644
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5160,7 +5160,7 @@
           "salarioMedio": 1931
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5235,7 +5235,7 @@
           "salarioMedio": 1738
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5310,7 +5310,7 @@
           "salarioMedio": 1344
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5385,7 +5385,7 @@
           "salarioMedio": 1861
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5460,7 +5460,7 @@
           "salarioMedio": 2487
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5535,7 +5535,7 @@
           "salarioMedio": 1859
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5610,7 +5610,7 @@
           "salarioMedio": 1679
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5685,7 +5685,7 @@
           "salarioMedio": 1746
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5760,7 +5760,7 @@
           "salarioMedio": 1540
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5835,7 +5835,7 @@
           "salarioMedio": 1656
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5910,7 +5910,7 @@
           "salarioMedio": 2297
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -5985,7 +5985,7 @@
           "salarioMedio": 1773
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6060,7 +6060,7 @@
           "salarioMedio": 1282
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6135,7 +6135,7 @@
           "salarioMedio": 1858
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6210,7 +6210,7 @@
           "salarioMedio": 2021
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6285,7 +6285,7 @@
           "salarioMedio": 1542
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6360,7 +6360,7 @@
           "salarioMedio": 1485
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6435,7 +6435,7 @@
           "salarioMedio": 1615
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6510,7 +6510,7 @@
           "salarioMedio": 1419
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6585,7 +6585,7 @@
           "salarioMedio": 1358
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6660,7 +6660,7 @@
           "salarioMedio": 1895
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6735,7 +6735,7 @@
           "salarioMedio": 1602
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6810,7 +6810,7 @@
           "salarioMedio": 1278
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6885,7 +6885,7 @@
           "salarioMedio": 1548
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -6960,7 +6960,7 @@
           "salarioMedio": 2085
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7035,7 +7035,7 @@
           "salarioMedio": 1654
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7110,7 +7110,7 @@
           "salarioMedio": 1189
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7185,7 +7185,7 @@
           "salarioMedio": 1395
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7260,7 +7260,7 @@
           "salarioMedio": 1824
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7316,7 +7316,7 @@
       "stateAvgPerThousand": 0.15,
       "stateAvgSalary": 1740,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7391,7 +7391,7 @@
           "salarioMedio": 2135
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7466,7 +7466,7 @@
           "salarioMedio": 1598
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7541,7 +7541,7 @@
           "salarioMedio": 1233
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7616,7 +7616,7 @@
           "salarioMedio": 1554
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7691,7 +7691,7 @@
           "salarioMedio": 2081
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7766,7 +7766,7 @@
           "salarioMedio": 1607
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7841,7 +7841,7 @@
           "salarioMedio": 1756
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7897,7 +7897,7 @@
       "stateAvgPerThousand": 2.39,
       "stateAvgSalary": 1823,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -7972,7 +7972,7 @@
           "salarioMedio": 1340
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8028,7 +8028,7 @@
       "stateAvgPerThousand": 0.15,
       "stateAvgSalary": 1740,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8103,7 +8103,7 @@
           "salarioMedio": 1893
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8178,7 +8178,7 @@
           "salarioMedio": 1499
         }
       ],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8234,7 +8234,7 @@
       "stateAvgPerThousand": 0.4,
       "stateAvgSalary": 1533,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8290,7 +8290,7 @@
       "stateAvgPerThousand": 2.98,
       "stateAvgSalary": 2355,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8346,7 +8346,7 @@
       "stateAvgPerThousand": 0.65,
       "stateAvgSalary": 2705,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8402,7 +8402,7 @@
       "stateAvgPerThousand": 1.67,
       "stateAvgSalary": 2142,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8458,7 +8458,7 @@
       "stateAvgPerThousand": 0.41,
       "stateAvgSalary": 1782,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8514,7 +8514,7 @@
       "stateAvgPerThousand": 2.39,
       "stateAvgSalary": 1823,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8570,7 +8570,7 @@
       "stateAvgPerThousand": 0.64,
       "stateAvgSalary": 1820,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8626,7 +8626,7 @@
       "stateAvgPerThousand": 0.15,
       "stateAvgSalary": 1740,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8682,7 +8682,7 @@
       "stateAvgPerThousand": 0.19,
       "stateAvgSalary": 2194,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
@@ -8738,7 +8738,7 @@
       "stateAvgPerThousand": 0.36,
       "stateAvgSalary": 2147,
       "annualSeries": [],
-      "updatedAt": "30 de novembro de 2026",
+      "updatedAt": "5 de dezembro de 2026",
       "sources": [
         {
           "name": "IBGE — Cadastro Central de Empresas (CEMPRE, Tabela 9528)",
